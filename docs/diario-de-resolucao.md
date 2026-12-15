@@ -67,3 +67,8 @@ Formato: **Sintoma → Causa → Solução → Onde está o código → Estado.*
 - **Sintoma:** prints com falas de 3 linhas: a caixa mostra ~2 linhas nítidas e esmaece as outras (seta para rolar). Busca na web: ninguém documentou solução para esta engine/jogo (só traduções de outros jogos).
 - **Solução:** `requebra_px.py` agora prefere 2 linhas (kmin ≤ 2) e usa espaço 10 na medição (`ESPACO`); 3 linhas só se não couber em 2 com ≤500 px. Falas com 3 linhas: 1835 → 779. Gerados `falas_mt_final7.tsv` e `sx_pt10.csv` (atuais).
 - **Estado:** instalado (US.bra sha `f5fab321…1418`); aguardando print do dono. Próximo passo se ainda ruim: reescrever à mão as ~779 de 3 linhas por tamanho, ou investigar largura máxima do wrap no motor.
+
+### 2026-12-15 (tarde) — Esmaecimento das linhas é comportamento nativo
+- **Evidência:** print do dono de Way of the Samurai 4 (original em inglês): caixa de 3 linhas com as duas de cima esmaecidas e só a última nítida, igual ao nosso jogo. Logo o esmaecimento/rolagem é do motor, não defeito da tradução.
+- **Consequência:** falas de 3 linhas são aceitáveis; a preferência por 2 linhas (build f5fab321) é só estética. Não perseguir esse "problema" de novo; focar em overflow real (texto passando da caixa) e textos sem tradução.
+- (Engano meu, corrigido: achei que o print era do WotS3 com fala sem traduzir; a fala não existe no US.bra do WotS3.)
