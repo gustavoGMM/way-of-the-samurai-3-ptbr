@@ -86,3 +86,5 @@ Aja como engenheiro sênior responsável pela saúde de longo prazo: prefira a s
  Instalado (US.bra sha `d8afdc9c…e322`): rótulos do mapa-múndi e "Destino/Local Atual" (`tools/build_mapa_rotulos.py`). Restam só detalhes: palavras do fundo do título (TitleUI_3), restos no `.exe`, revisão de qualidade da MT e confirmação in-game.
 
  Instalado (US.bra sha `217be3ce…6f98`): "calcinha" (Misae), "machucá-la", 42 opções de resposta encurtadas (`sx_sel_curto.tsv`), requebra das falas (`tools/requebra_falas.py`). Pendente: erro "Runtime Error" (abort) ao trocar o nome do personagem, depois do patch do exe (causa desconhecida; os dumps 155810/155836/160034 são do OpenMouse, não do nome).
+
+ Atualização (2026-12-15): troca de nome OK in-game (dono). O "Runtime Error" (abort) ocorre ao PULAR a introdução após criar o personagem; causa ainda desconhecida (suspeita: vídeo de abertura via DirectShow/prMovie, anterior à tradução; ainda não testado sem pular nem com os originais). Dumps 155810/155836/160034 = OpenMouse, não relacionados.
