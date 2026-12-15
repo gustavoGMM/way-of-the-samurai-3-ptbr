@@ -8,7 +8,7 @@ Legenda: ✔ verificado diretamente · ◐ visto em listagem/busca de terceiros 
 
 | Data | Ferramenta | Resolve | Licença / manutenção | Veredito |
 |---|---|---|---|---|
-| 2026-12-14 | Scripts do Jonathan (`wos3_bra.py`, `wos3_sx.py`, `aplicar.py`) | Ler/reempacotar `.bra`; extrair/reinserir texto de `.sx` | Origem: amigo do dono, autor do SDD Starter. Licença ✖ (a combinar). | **Reutilizar** como base; ida-e-volta do `.bra` byte-idêntica ✔; 371/403 `.sx` ✔. Ver `src/wos3_adotado/README.md`. |
+| 2026-12-14 | Scripts já existentes na pasta do jogo (`wos3_bra.py`, `wos3_sx.py`, `aplicar.py`) | Ler/reempacotar `.bra`; extrair/reinserir texto de `.sx` | Autoria e licença ✖ (não informadas). Adoção autorizada pelo dono. | **Reutilizar** como base; ida-e-volta do `.bra` byte-idêntica ✔; 371/403 `.sx` ✔. Ver `src/wos3_adotado/README.md`. |
 | 2026-12-14 | Ferramentas comunitárias de extração de texto do jogo | — | Não encontrei nas buscas (✖) | Construir o que faltar. |
 | 2026-12-14 | Tradução pt-BR existente | — | Não encontrei (✖) | — |
 | a avaliar | NifSkope / niflib / pyffi (formato NIF Gamebryo 20.3.0.9) | Ler/editar o atlas da fonte | ✖ | **Avaliar antes** de escrever parser próprio do `NiPixelData`. |

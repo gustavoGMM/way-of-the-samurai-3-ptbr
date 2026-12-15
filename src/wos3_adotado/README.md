@@ -1,6 +1,6 @@
 # Scripts adotados (sem modificação)
 
-`wos3_bra.py`, `wos3_sx.py` e `aplicar.py` foram escritos pelo Jonathan (jonathnawill), autor do SDD Starter e amigo do dono do projeto, que autorizou a adoção como ponto de partida. **Estão aqui exatamente como recebidos**; não edite estes arquivos. Correções e evoluções entram em módulos novos, sob spec, para que a diferença em relação ao original fique rastreável.
+`wos3_bra.py`, `wos3_sx.py` e `aplicar.py` já existiam na pasta de instalação do jogo quando o projeto começou. **A autoria não foi informada** (não são do autor do SDD Starter); o dono do projeto autorizou a adoção como ponto de partida. **Estão aqui exatamente como recebidos**; não edite estes arquivos. Correções e evoluções entram em módulos novos, sob spec, para que a diferença em relação ao original fique rastreável.
 
 ## O que cada um faz (resumo)
 
@@ -21,7 +21,7 @@
 
 ## Licença
 
-Não declarada pelo autor. **Pendente** combinar com o Jonathan antes de qualquer uso fora deste repositório privado.
+Não declarada e autoria desconhecida. **Pendente:** o dono confirmar a origem antes de qualquer uso fora deste repositório privado.
 
 ## Segurança
 

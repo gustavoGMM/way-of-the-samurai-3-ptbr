@@ -14,7 +14,7 @@
 | Componente | Responsabilidade | Estado |
 |---|---|---|
 | `recon` | Identificar formato, localizar texto, avaliar fonte/empacotamento. Somente leitura. | `[existe]` em `tools/recon/` |
-| Leitor/gravador `.bra` (PDA) | Ler TOC, ler arquivos, reempacotar. Ida-e-volta verificada byte-idêntica. | `[existe]` `src/wos3_adotado/wos3_bra.py` (Jonathan) |
+| Leitor/gravador `.bra` (PDA) | Ler TOC, ler arquivos, reempacotar. Ida-e-volta verificada byte-idêntica. | `[existe]` `src/wos3_adotado/wos3_bra.py` (autoria não informada) |
 | Parser/gravador `.sx` (TH00) | Extrair/reinserir strings UTF-16 recalculando saltos e referências. 371 de 403 scripts ok. | `[existe]` `wos3_sx.py`; 32 scripts pendentes (`0x33`, `0x53`) |
 | `aplicar.py` | Aplica CSV, faz backup, verifica, restaura. | `[existe]` — a reavaliar (usa texto original como chave; sem contexto) |
 | Extratores de tabelas `.l` | GameText, Skill, Weapon, Item, NPC, Accessory | alvo |

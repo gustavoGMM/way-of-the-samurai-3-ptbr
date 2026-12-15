@@ -38,7 +38,7 @@ docs/
   decisions/                 # ADRs
   specs/                     # specs arquivadas (nunca editar; abrir nova)
   research/                  # 00-descoberta.md, prior-art.md
-src/wos3_adotado/            # scripts do Jonathan, adotados SEM modificação (ver README lá)
+src/wos3_adotado/            # scripts de tradução já existentes na pasta do jogo, adotados SEM modificação (ver README lá)
 tools/recon/                 # scripts de recon somente leitura (caminhos por variável de ambiente)
 games/wos3/                  # dados do jogo: game.yaml, profile.md; (work/, build/, corpus/ ficam fora do git)
 ```

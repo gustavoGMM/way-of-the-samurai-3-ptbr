@@ -17,7 +17,7 @@
 ## 2. Estrutura da pasta
 
 - `US.bra` (341 MB, inglês), `JP.bra`, `EU.bra`, `GL.bra`, `Common.bra`, `Character.bra`, `Sound.bra`, `WayOfTheSamurai3.exe`.
-- Arquivos que **não** são do jogo, trazidos pelo Jonathan e adotados como ponto de partida: `wos3_bra.py` (leitor/gravador de `.bra`), `wos3_sx.py` (parser de scripts `.sx`), `aplicar.py`, `traducao_falas.csv` (3 linhas de teste), `US.bra.original` (backup).
+- Arquivos que **não** são do jogo, encontrados na pasta (autoria não informada; adoção autorizada pelo dono) e adotados como ponto de partida: `wos3_bra.py` (leitor/gravador de `.bra`), `wos3_sx.py` (parser de scripts `.sx`), `aplicar.py`, `traducao_falas.csv` (3 linhas de teste), `US.bra.original` (backup).
 - Estado do `US.bra`: mesma data dos demais arquivos do jogo e mesmo tamanho do `.original`; indícios de intacto (confirmar por hash do `.original`, ainda não feito).
 
 ## 3. Resultados dos testes (na cópia)
