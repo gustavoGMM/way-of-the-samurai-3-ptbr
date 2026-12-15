@@ -49,6 +49,12 @@ T = [
 # ao clicar em Nome. Tratar a tabela como vazia (xor ecx,ecx) faz cada letra cair em "não achada".
 CODIGO = [  # (offset no arquivo, bytes originais, bytes novos)
     (0x717d7 - 0x1000 + 0x400, bytes.fromhex('8b4a7c'), bytes.fromhex('31c990')),
+    # 2) Teclado de nomes: com o teclado em inglês só 2 das 5+ páginas são carregadas e as demais
+    #    ficam com lixo (alocação sem zerar) -> ao desenhar uma página não carregada lê ponteiro nulo
+    #    (VA 0x470bb0), às vezes. No fim do ramo "não-3" de 0x471130 (VA 0x47119b) salta para uma
+    #    caverna no fim de .text (VA 0x859490) que zera owner+0x48..0x908 e executa os pops/ret originais.
+    (0x47119b - 0x401000 + 0x400, bytes.fromhex('5f5e5d5bc20400'), bytes.fromhex('e9f0823e009090')),
+    (0x859490 - 0x401000 + 0x400, bytes(len(bytes.fromhex('8b4e048d794893b92e020000f3ab935f5e5d5bc20400'))), bytes.fromhex('8b4e048d794893b92e020000f3ab935f5e5d5bc20400')),
 ]
 
 
