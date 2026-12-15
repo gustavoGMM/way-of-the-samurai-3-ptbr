@@ -76,3 +76,9 @@ Formato: **Sintoma → Causa → Solução → Onde está o código → Estado.*
 ### 2026-12-15 — Confirmação in-game (espaço 10 + 2 linhas)
 - Dono confirmou por print que a fala da velha ("Claro que não, minha jovem. / Os jovens não entendem a juventude. / Você é realmente um ancião.") ficou perfeita. Linhas esmaecidas na caixa são efeito nativo da engine (print do original EN do WotS4 mostra o mesmo), não defeito.
 - **Estado:** US.bra `f5fab321…1418` aprovado. Pendente: outras falas ruins que o dono mandar, exe novo, "Tempo de Jogo".
+
+### 2026-12-15 — Regra "uma frase por linha" (3 prints do dono)
+- **Sintoma:** (a) "Sure.\nNo thanks." virou "Claro. Não, obrigado." numa linha só (opções de resposta devem ficar uma embaixo da outra); (b) "Este é o trabalho perfeito / para mim! Isso é nojento!" — frase invadindo a linha da outra; (c) referência boa: "Claro que não, minha jovem. / Os jovens não entendem a juventude. / Você é realmente um ancião." (uma frase por linha).
+- **Causa:** `requebra_px` só preservava listas com ≥3 linhas e remontava o resto por DP ignorando limites de frase.
+- **Solução:** `quebra()` agora (1) preserva listas de ≥2 linhas terminadas em pontuação; (2) divide em frases (`frases()`, com abreviações Sr./Dr.…) e, com 2–3 frases cabendo ≤ lim+20 px cada, põe uma por linha (se o EN tinha ≥2 linhas, ou se o total > 0,5·lim); (3) senão cai no DP anterior. Saída: `falas_mt_final8.tsv`, `sx_pt11.csv` (atuais).
+- **Estado:** instalado (US.bra sha `985a2682…e6fe`); aguardando print do dono.

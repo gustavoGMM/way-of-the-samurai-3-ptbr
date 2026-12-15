@@ -71,16 +71,37 @@ def divide(W, palavras, k, lim):
 FIM = re.compile(r'[.!?…"”»]$')
 
 
+ABREV = {'Sr.', 'Sra.', 'Srta.', 'Dr.', 'Dra.', 'Mr.', 'Mrs.', 'St.', 'Sto.', 'Sta.'}
+FIMF = re.compile(r'[.!?…]+["”»\')]*$')
+
+
+def frases(pal):
+    """Divide as palavras em frases (fim em . ! ? … e próxima palavra começando em maiúscula/aspas/dígito)."""
+    out, cur = [], []
+    for i, w in enumerate(pal):
+        cur.append(w)
+        if FIMF.search(w) and w not in ABREV and i + 1 < len(pal) and re.match(r'[A-ZÁÉÍÓÚÂÊÔÃÕÇ"“«¿¡0-9]', pal[i + 1]):
+            out.append(' '.join(cur)); cur = []
+    if cur:
+        out.append(' '.join(cur))
+    return out
+
+
 def quebra(W, texto, lim, sep='\n', k_en=1):
     """Refaz as quebras pela largura em pixels, com no máximo K linhas (K = 2 se o original tinha 1 linha,
     senão 3; o motor já quebra sozinho as falas de 1 linha). Listas de opções (3+ linhas, cada uma terminando
     em pontuação e cabendo) ficam como estão. Devolve None se não couber em K linhas."""
     linhas = texto.split('\n')
-    if len(linhas) >= 3 and all(FIM.search(l.strip()) and lag(W, l) <= lim + 60 for l in linhas):
+    if len(linhas) >= 2 and all(FIM.search(l.strip()) and lag(W, l) <= lim + 60 for l in linhas):
         return sep.join(linhas)
     pal = ' '.join(linhas).split()
     if not pal:
         return sep.join(linhas)
+    fr = frases(pal)
+    # Regra do dono: uma frase por linha (opções de resposta uma embaixo da outra; frase nunca invade a linha da outra)
+    if 2 <= len(fr) <= (4 if k_en >= 4 else 3) and all(lag(W, f) <= lim + 20 for f in fr) \
+            and (k_en >= 2 or lag(W, ' '.join(pal)) > 0.5 * lim):
+        return sep.join(fr)
     K = 2 if k_en <= 1 else min(4, max(3, k_en)) if k_en >= 4 else 3
     tot = lag(W, ' '.join(pal))
     kmin = min(k_en, K, len(pal), 2)  # prefere 2 linhas: a caixa mostra ~2 por vez e rola o resto
