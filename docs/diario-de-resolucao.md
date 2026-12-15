@@ -97,3 +97,7 @@ Formato: **Sintoma → Causa → Solução → Onde está o código → Estado.*
 - **NÃO testado:** abrir o jogo com a instalação do instalador; jogo aberto travando o exe; SmartScreen (exe sem assinatura); máquina sem o jogo.
 - **Xbox:** nenhum layout/ícone Xbox foi desenvolvido neste projeto (ícones são nativos do jogo); nada incluído.
 - **Estado:** instalador em `F:\Coisa do Claudin\Instalador_BETA_1.0\`. Jogo real do dono não foi tocado nesta etapa.
+
+## 2026-12-15 — Instalador validado pelo dono em instalação limpa
+- O dono fez backup da pasta modificada, desinstalou o jogo, baixou de novo pela Steam (versão virgem) e rodou o instalador BETA 1.0: "funciona top" (relato do dono).
+- Passa a estar testado: instalação limpa real no PC do dono. Seguem não verificados por mim: jogo com jogo aberto (exe travado), outras máquinas, SmartScreen.
