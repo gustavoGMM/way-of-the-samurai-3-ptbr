@@ -43,6 +43,14 @@ T = [
     ('Community Manager and QA', 'Comunidade e QA'),
 ]
 
+# Correção de crash (não é tradução): a tela de nome valida cada letra do nome padrão contra a
+# tabela de caracteres do 5º slot do teclado (VA 0x4717d7: mov ecx,[edx+0x7c]). Com o teclado
+# em inglês só 2 páginas são carregadas e esse slot fica com ponteiro nulo -> violação de acesso
+# ao clicar em Nome. Tratar a tabela como vazia (xor ecx,ecx) faz cada letra cair em "não achada".
+CODIGO = [  # (offset no arquivo, bytes originais, bytes novos)
+    (0x717d7 - 0x1000 + 0x400, bytes.fromhex('8b4a7c'), bytes.fromhex('31c990')),
+]
+
 
 def achar(d, texto):
     """Posições (alinhadas, string inteira entre NULs duplos) onde a string UTF-16 aparece exata."""
@@ -72,6 +80,9 @@ def main(entrada, saida):
             novo = pt.encode('utf-16le') + b'\0\0' * 0
             d[p:p + 2 * len(en)] = novo + b'\0' * (2 * len(en) - len(novo))
             feitos += 1
+    for off, velho, novo in CODIGO:
+        assert bytes(d[off:off + len(velho)]) == velho, hex(off)
+        d[off:off + len(novo)] = novo
     open(saida, 'wb').write(d)
     print('substituições:', feitos, '| tamanho', len(d))
 

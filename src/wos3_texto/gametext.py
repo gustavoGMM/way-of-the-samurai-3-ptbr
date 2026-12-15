@@ -60,7 +60,8 @@ class GameText:
 # Controles que NÃO podem mudar: formatos printf (%d, %s, %02d...) e quebra de linha real.
 # Textos entre [colchetes] ou <ângulos> são nomes exibidos e podem ser traduzidos; só conferimos
 # que o número de colchetes/ângulos se mantém.
-PLACEHOLDER = re.compile(r'%[-+ 0#]*\d*(?:\.\d+)?[a-zA-Z]|\n')
+# '%' colado num dígito ("50% for 30 secs") é porcentagem em prosa, não formato printf.
+PLACEHOLDER = re.compile(r'(?<!\d)%[-+ 0#]*\d*(?:\.\d+)?[a-zA-Z]|\n')
 
 
 def placeholders(s: str):

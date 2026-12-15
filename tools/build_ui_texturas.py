@@ -54,7 +54,7 @@ ATLAS = [
     ('StatusUI', 14, 'Appraising', 'Avaliando', (282, 48, 410, 94), {}),
     ('StatusUI', 14, 'Forging', 'Forjando', (282, 94, 410, 140), {}),
     ('StatusUI', 14, 'Records', 'Recordes', (0, 112, 226, 172), {}),
-    ('StatusUI', 14, 'Samurai Rating', 'Nível Samurai', (0, 180, 330, 250), {}),
+    ('StatusUI', 14, 'Samurai Rating', 'Nível Samurai', (0, 180, 330, 250), {'maxw': 312}),
     ('StatusUI', 14, 'Weapons', 'Armas', (0, 250, 262, 312), {}),
     ('StatusUI', 14, 'Weapons Created', 'Armas Criadas', (0, 314, 156, 365), {}),
     ('StatusUI', 14, 'Weapon Detail', 'Detalhes da Arma', (157, 312, 482, 382), {}),
