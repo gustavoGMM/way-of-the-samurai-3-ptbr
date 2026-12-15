@@ -94,3 +94,5 @@ Aja como engenheiro sênior responsável pela saúde de longo prazo: prefira a s
  Instalado (2026-12-15, US.bra sha `6b9732ae…3552`): +191 falas Transition restantes (`falas_mt_final3.tsv`: "Trabalho [..]", "[Nome] foi embora/morreu", itens obtidos, dicas de botões ⑤②, tutorial "Sobre o Comando ④…", interjeições). Sobram só interjeições `~c` e japonês (não traduzir), nomes próprios e créditos. Pendente: confirmação in-game (teclado de nomes, intro-skip "Runtime Error" sem causa).
 
  Instalado (US.bra sha `0486a352…d0b7`): auditoria de quebras — requebra_falas.py agora pode aumentar o nº de linhas (até 4) quando a linha passa de ~34 caracteres (962 falas NPC + 265 falas de cena `sx_pt7.csv`); build_fonte ignora \\n na checagem de códigos das falas.
+
+ Exe novo pronto (sha `a3b07d83…67cd`), NÃO instalado (jogo aberto trava o arquivo): +Controle %d, Líder de Prog., aviso de remapear teclas, 'Data'. Instalar com o jogo fechado.

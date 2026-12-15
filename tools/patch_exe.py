@@ -36,6 +36,9 @@ T = [
     ('Jump', 'Pulo'), ('Reverse Blade', 'Virar Lâmina'), ('Draw Weapon', 'Sacar Arma'),
     ('Guard', 'Bloq.'), ('Apologize', 'Desculpar'), ('Change Target', 'Trocar Alvo'),
     ('Map Shortcut', 'Atalho Mapa'), ('Walk Toggle', 'Alt. Andar'),
+    ('Press the key / button / axis\nyou wish to assign to this action\nor Right Mouse Button to cancel.',
+     'Pressione tecla/botão/eixo\nque quer atribuir a esta ação\nou botão direito p/ cancelar.'),
+    ('Date', 'Data'),
     ('Left', 'Esq.'), ('Right', 'Dir.'),
     ('Senior Producer', 'Produtor Sênior'), ('Lead Programmer', 'Líder de Prog.'),
     ('Development Manager', 'Gerente de Desenv.'), ('Head Of Development', 'Chefe de Desenvolv.'),
@@ -58,6 +61,10 @@ CODIGO = [  # (offset no arquivo, bytes originais, bytes novos)
 ]
 
 
+# strings coladas a outros dados (sem NUL duplo antes); confirmadas à mão em 2026-12-15
+SEM_NUL_ANTES = {'Controller %d', 'Lead Programmer'}
+
+
 def achar(d, texto):
     """Posições (alinhadas, string inteira entre NULs duplos) onde a string UTF-16 aparece exata."""
     b = texto.encode('utf-16le')
@@ -65,7 +72,7 @@ def achar(d, texto):
     while i != -1:
         ok_ini = i % 2 == 0 and d[i - 2:i] == b'\0\0'
         ok_fim = d[i + len(b):i + len(b) + 2] == b'\0\0'
-        if ok_ini and ok_fim:
+        if (ok_ini or (texto in SEM_NUL_ANTES and i % 2 == 0)) and ok_fim:
             achados.append(i)
         i = d.find(b, i + 1)
     return achados
