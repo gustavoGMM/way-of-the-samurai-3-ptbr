@@ -78,7 +78,9 @@ def main(ent, sai):
             ls = pt.split('\\n')
             if len(ls) >= 2 and not ESPECIAL.search(pt) and en.count('\\n') == len(ls) - 1:
                 n += 1
-                novo = requebra(pt, len(ls))
+                tot = len(' '.join(pt.replace('\\n', ' ').split()))
+                k = min(4, max(len(ls), -(-tot // 33)))  # linha longa vira mais uma linha (caixa mostra até 4)
+                novo = requebra(pt, k)
                 if (ruim(ls) or max(map(len, ls)) > 34) and novo != pt:
                     pt = novo; mud += 1
             g.write(en + '\t' + pt + '\n')

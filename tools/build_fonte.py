@@ -138,7 +138,8 @@ def traduz_blob(raw, mem, charset, rotulo, avisos):
         pt = mem.get(s)
         if pt is None:
             continue
-        if T.placeholders(s) != T.placeholders(pt):
+        sem_nl = lambda x: [c for c in T.placeholders(x) if c != '\n']  # quebras podem mudar (requebra); %s etc. não
+        if sem_nl(s) != sem_nl(pt):
             sys.exit('%s: "%s" -> códigos diferentes: %r' % (rotulo, s[:40], pt[:40]))
         falta = sorted({c for c in pt if c != '\n' and ord(c) not in charset})
         if falta:
