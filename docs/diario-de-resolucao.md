@@ -1,0 +1,64 @@
+# Diário de resolução — WotS3 pt-BR
+
+Registro vivo de **como cada problema foi resolvido** (e por quê). Regra: ao fim de toda mudança ou instalação, acrescentar uma entrada aqui e atualizar o "Estado atual" do `CLAUDE.md`. Sem conteúdo do jogo (sem textos extraídos, só descrições e comandos).
+
+Formato: **Sintoma → Causa → Solução → Onde está o código → Estado.**
+
+---
+
+## Como reconstruir e instalar (receita atual)
+
+1. `tools/corrige_termos.py` sobre `falas_mt_final3.tsv` e `sx_pt6.csv`; aplicar `manual9.json` / `manual_sx.json` por chave EN.
+2. `tools/requebra_px.py FONTDB IN OUT 500 [--sx]` → `falas_mt_final6.tsv` e `sx_pt9.csv`.
+3. `tools/build_fonte.py --us-bra US.bra.original --saida games/wos3/build --csv sx_pt9.csv --gametext … --itens … --armas … --acessorios … --npcnomes … --trabalhos … --nifs <UI nifs> --falas falas_mt_final6.tsv` (`--espaco 10` é o padrão).
+4. Conferir que o sha de saída mudou (erro de build aparece em stderr; filtro de grep pode esconder).
+5. Instalar: copiar para `/mnt/user-data/outputs/US.bra`, aguardar ~20 s, `device_stage_files` do arquivo atual (pega `mtimeMs`), `device_commit_files` com `expectedMtimeMs`, re-stage e `sha256sum` para verificar.
+6. O `.exe` fica travado com o jogo aberto: instalar só com o jogo fechado.
+7. **Nunca** rodar `aplicar.py` (sobrescreve a fonte e os menus). Backups `.original` ficam na pasta do jogo.
+
+---
+
+## Entradas
+
+### 2026-12-15 — Espaços largos nas caixas de diálogo
+- **Sintoma:** prints com buracos grandes entre palavras ("Claro.  Não,  obrigado."); quebras de linha ainda "ruins" mesmo após limitar linhas.
+- **Causa:** a fonte é condensada e o espaço (código 0x20) tinha 18 px no atlas, largo demais para o pt-BR; só reescrever o texto não resolvia.
+- **Solução:** reduzir a largura do registro do espaço no `FontDatabase.l` de 18 para 10 (`build_fonte.py --espaco`, padrão 10, 0 = não altera). Vale para todo o texto.
+- **Estado:** instalado (US.bra sha `cff06a34…2bae`); aguardando print do dono. Se ficar apertado, ajustar o parâmetro (ex.: 12–14).
+
+### 2026-12-15 — Linhas a mais pioravam as caixas
+- **Sintoma:** caixas com 4 linhas, última palavra solta ("a juventude.").
+- **Solução:** `requebra_px.py` limita linhas (K=2 se o EN tinha 1 linha, senão 3; 4 só em listas), largura ≤500 px do atlas, separador preservado (`\n` real vs `~n` nas cenas); ~27 falas longas reescritas à mão (`manual9.json`, `manual_sx.json`).
+- **Estado:** instalado (sha `2d33702f…fc26`), depois superado pelo ajuste de espaço acima.
+
+### 2026-12-15 — Crash ao pular a intro ("Runtime Error")
+- **Causa:** `wos3_sx.build` não atualizava o campo de cabeçalho em +8 (tamanho do código sem 0–3 bytes de preenchimento) em ~75% dos `.sx`; scripts que encolhiam faziam a VM ler além do fim (AV em VA 0x55daf3).
+- **Diagnóstico:** instalar US.bra com `.sx` originais → sem crash.
+- **Solução:** `+8 = code − folga original; +12 = code` (`src/wos3_adotado/wos3_sx.py`). Round-trip dos 403 scripts verificado.
+- **Estado:** corrigido e confirmado pelo dono.
+
+### 2026-12-15 — Teclado de nomes travando
+- **Causa:** AV em VA 0x470bb0 (página do teclado não carregada; só 2 páginas no teclado EN).
+- **Solução:** patch no exe (`tools/patch_exe.py`): salto em VA 0x47119b para caverna em 0x859490 que zera owner+0x48..0x908.
+- **Estado:** em uso; troca de nome confirmada pelo dono.
+
+### 2026-12-15 — "OpenMouse() failed"
+- **Causa:** instância antiga do jogo travada (EXCEPTION_BREAKPOINT 0x76f145), não é a tradução.
+- **Solução:** encerrar `WayOfTheSamurai3.exe` no Gerenciador de Tarefas (aba Detalhes) / Steam PARAR / reiniciar.
+
+### Anteriores (resumo)
+- Fonte: 26 glifos pt-BR acrescentados (`src/wos3_fonte/`, `tools/build_fonte.py`).
+- Menus/itens/armas/acessórios/trabalhos: tabelas `.l` traduzidas (`src/wos3_texto/tabelas.py`).
+- Falas de NPC: blobs `Transition\*.l` (formato decifrado, `src/wos3_ai/blob.py`), tradução por texto, MT offline (ADR-004).
+- Falas de cena: scripts `.sx` (`wos3_sx`), CSV chaveado por texto EN.
+- Texturas de UI e rótulos do mapa: `tools/build_ui_texturas.py`, `tools/build_mapa_rotulos.py` (ADR-005).
+- Strings do `.exe`: `tools/patch_exe.py` (backup `.original`).
+- Correções de termos da MT: `tools/corrige_termos.py`.
+
+---
+
+## Pendências abertas
+1. Instalar exe novo (sha `a3b07d83…67cd`) com o jogo fechado: "Controller %d", "Lead Programmer", aviso de remapear, "Date"→"Data".
+2. Rótulo "Tempo de Jogo" da tela Salvar estoura a caixa (origem não achada; provavelmente textura).
+3. Confirmação in-game do dono: espaço 10, quebras, teclado de nomes, mapa.
+4. Opcional: TitleUI_3, revisão de qualidade da MT, glossário (G3), IDs estáveis (ADR-002), testes das ferramentas novas, hooks.

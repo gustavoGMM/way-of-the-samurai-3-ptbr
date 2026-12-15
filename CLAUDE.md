@@ -55,6 +55,10 @@ Comece qualquer pedido de código novo com `/spec`.
 `/spec` · `/plan` · `/implement` · `/review` · `/ship` (definições em `.claude/commands/`).
 Agentes em `.claude/agents/`. Agentes de domínio (tradutor, revisor de localização, terminologista) **serão criados quando o roadmap pedir**, não antes. O tradutor, quando existir, terá só `Read` e `Write` (sem Bash, sem web) por segurança.
 
+## Regra de continuidade (obrigatória)
+
+Ao fim de TODA mudança ou instalação: (1) acrescentar entrada em [`docs/diario-de-resolucao.md`](docs/diario-de-resolucao.md) (sintoma → causa → solução → código → estado); (2) atualizar o "Estado atual" abaixo; (3) commit + push. Esse diário e este arquivo são o que preserva o contexto entre sessões; leia os dois no início de qualquer sessão.
+
 ## Estado atual (atualize ao fim de cada sessão)
 
 - **Fase 0 (fundação):** concluída ao criar este repositório. Pendente: hooks de proteção (precisa ler a documentação oficial de hooks do Claude Code antes; não presumir o formato).
