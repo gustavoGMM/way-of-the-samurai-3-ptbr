@@ -72,3 +72,7 @@ Formato: **Sintoma → Causa → Solução → Onde está o código → Estado.*
 - **Evidência:** print do dono de Way of the Samurai 4 (original em inglês): caixa de 3 linhas com as duas de cima esmaecidas e só a última nítida, igual ao nosso jogo. Logo o esmaecimento/rolagem é do motor, não defeito da tradução.
 - **Consequência:** falas de 3 linhas são aceitáveis; a preferência por 2 linhas (build f5fab321) é só estética. Não perseguir esse "problema" de novo; focar em overflow real (texto passando da caixa) e textos sem tradução.
 - (Engano meu, corrigido: achei que o print era do WotS3 com fala sem traduzir; a fala não existe no US.bra do WotS3.)
+
+### 2026-12-15 — Confirmação in-game (espaço 10 + 2 linhas)
+- Dono confirmou por print que a fala da velha ("Claro que não, minha jovem. / Os jovens não entendem a juventude. / Você é realmente um ancião.") ficou perfeita. Linhas esmaecidas na caixa são efeito nativo da engine (print do original EN do WotS4 mostra o mesmo), não defeito.
+- **Estado:** US.bra `f5fab321…1418` aprovado. Pendente: outras falas ruins que o dono mandar, exe novo, "Tempo de Jogo".
