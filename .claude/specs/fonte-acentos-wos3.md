@@ -1,6 +1,6 @@
 ---
 slug: fonte-acentos-wos3
-status: draft
+status: approved
 type: feature
 owner: gustavoGMM
 created: 2026-12-14
@@ -36,7 +36,7 @@ Por que construir só o que falta: nenhuma biblioteca utilizável cobre o nosso 
 1. **Investigação (somente leitura, em cópia):** decifrar o layout do `NiPixelData` do `FontTexture.nif` (formato de pixel, largura/altura, mipmaps, tamanho da célula do glifo) e o significado dos 3 campos u16 do registro de 8 bytes do `FontDatabase.l`. Exportar o atlas para PNG **apenas na máquina local, fora do git**, para conferir.
 2. Descobrir como a fonte guarda glifos de rodapé (ex.: `é`) e como o jogo os desenha (monoespaçada ou com largura por glifo).
 3. **Gerar os glifos faltantes** compondo pixels de glifos que já existem (ex.: `á` = corpo do `a` + marca do acento agudo do `é`), para manter o mesmo estilo e **sem dependência de renderizador de fonte**. Para o til (ã õ), investigar se há um til na fonte (`~`, `ñ` ausente); se não houver, desenhar o menor til possível na mesma escala.
-4. Reaproveitar células do atlas de kanji sem uso na versão em inglês e acrescentar os registros em `FontDatabase.l` (ordem por código, se o formato exigir).
+4. Usar o espaço livre no fim da última linha do atlas (y=7346; ~967 px, descoberto na investigação) e acrescentar os registros em `FontDatabase.l`, atualizando o contador do cabeçalho. Não é preciso reaproveitar células de kanji.
 5. Gerar `FontTexture.nif` e `FontDatabase.l` modificados em `games/wos3/build/` (fora do git), mais um teste de ida-e-volta.
 6. Um "pacote de teste" para o dono ver in-game: uma linha de diálogo com todos os acentos.
 

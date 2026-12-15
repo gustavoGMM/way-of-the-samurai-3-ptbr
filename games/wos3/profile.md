@@ -84,3 +84,23 @@ Cobertura do extrator atual: **16.489 de 20.611 (80%)**, mais o que os 32 script
 
 - Idiomas na Steam: https://steamdb.info/app/427510/ufs · Spike Chunsoft/Acquire: https://help.steampowered.com/el/wizard/HelpWithGameTechnicalIssue?appid=427510
 - Japonês oficial em junho de 2025 e origem PS3/X360: https://automaton-media.com/articles/newsjp/way-of-the-samurai-20250627-346408/
+
+## 8. Fonte: formato decifrado (2026-12-14, em cópia, somente leitura)
+
+Verificado nos bytes reais (✔), sem alterar nada.
+
+**`FontTexture.nif`** (Gamebryo 20.3.0.9, 2 blocos: `NiSourceTexture` de 36 bytes + `NiPixelData`):
+- Pixel format = 5 (**DXT3**), 1 mipmap, **1024 × 7380**, `num_pixels` = 7.557.120 = 1 byte/pixel ✔. Os dados começam no offset 252 e vão até 7.557.372; sobram 8 bytes de rodapé do NIF.
+- Os glifos ficam só no **canal alfa** (alfa explícito de 4 bits do DXT3). Dos blocos de cor, 410.139 são o mesmo bloco branco; os 971 tipos diferentes são raros. Editar o alfa é, portanto, **sem perda**, e não precisa de compressor DXT.
+- O layout do `NiPixelData` bate com o `nif.xml` (canais `COMPRESSED` + 3 `EMPTY`).
+
+**`FontDatabase.l`** (55.280 bytes):
+- Cabeçalho de 8 bytes: `u16` **nº de registros = 6909** (0x1AFD), `u16` 0x0120 (288, significado ainda desconhecido), `u32` 1.
+- Registro de 8 bytes: `u16 código, u16 x, u16 y, u16 largura`. Confirmado: cada `x` = `x` anterior + largura anterior.
+- Atlas em **205 linhas de 36 px** (y = 2 + 36·k); a célula do glifo tem 34 px de altura. Os registros **não** estão ordenados por código e há 3 códigos duplicados.
+- Latim ASCII: fonte **sans condensada**, em duas linhas (y=2 e 38). Capitais ocupam as linhas 2–27 da célula; minúsculas começam na linha 8; sobram ~6 linhas embaixo.
+- Os acentuados que já existem (À É Ç Œ à é ç œ…) estão na linha y=7310 e `ä ö ü „ ß` na última (y=7346) e são em **estilo serifado**, diferente do ASCII. Ou seja, mesmo hoje o texto francês/alemão tem estilos misturados.
+- **Espaço livre:** a última linha (y=7346, altura 34 = fim exato do atlas) usa só até x=57; sobram ~967 px de largura, o bastante para ~60 glifos novos. **Não precisa reaproveitar células de kanji.**
+- Ainda desconhecido: o que significa o campo 0x0120; se o jogo exige a lista ordenada ou o contador exato; se `FontDatabase.l` de outro `.bra` (JP/EU/GL/Common) é a que o jogo usa de fato.
+
+**Protótipo de composição (descartável, fora do git):** acento = `´`/`~`/`¨` da própria fonte posicionado sobre a letra-base sans; nas maiúsculas, a letra é comprimida na vertical (~20%) para caber o acento. O resultado foi legível em "Não é você, João! Áó Ãõ ÍÚÓ Ação" ✔ (conferência visual; falta o teste in-game).
