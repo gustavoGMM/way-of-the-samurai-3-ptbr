@@ -63,47 +63,32 @@ def divide(W, palavras, k, lim):
     return r[1] if r else None
 
 
-def _segmento(W, palavras, kmin, lim):
-    tot = lag(W, ' '.join(palavras))
-    if tot <= 0.5 * lim:
-        kmin = 1  # fala curta: uma linha só
-    kmin = min(kmin, len(palavras))
-    for k in range(max(kmin, -(-tot // lim)), 5):
-        cuts = divide(W, tuple(palavras), k, lim)
-        if cuts is not None:
-            linhas, ini = [], 0
-            for j in cuts + (len(palavras),):
-                linhas.append(' '.join(palavras[ini:j])); ini = j
-            return linhas
-    return None
-
-
 FIM = re.compile(r'[.!?…"”»]$')
 
 
-def quebra(W, texto, lim, sep='\n'):
-    """Quebras que terminam em pontuação final são estruturais (opções de menu, falas separadas) e ficam;
-    as demais são refeitas pela largura em pixels."""
+def quebra(W, texto, lim, sep='\n', k_en=1):
+    """Refaz as quebras pela largura em pixels, com no máximo K linhas (K = 2 se o original tinha 1 linha,
+    senão 3; o motor já quebra sozinho as falas de 1 linha). Listas de opções (3+ linhas, cada uma terminando
+    em pontuação e cabendo) ficam como estão. Devolve None se não couber em K linhas."""
     linhas = texto.split('\n')
-    segs, cur = [], []
-    for l in linhas:
-        cur.append(l)
-        if FIM.search(l.strip()):
-            segs.append(cur); cur = []
-    if cur:
-        segs.append(cur)
-    saida = []
-    for sg in segs:
-        pal = ' '.join(sg).split()
-        if not pal:
-            continue
-        r = _segmento(W, pal, len(sg), lim)
-        if r is None:
-            return None
-        saida += r
-    if len(saida) > 4 and len(linhas) <= 4:
-        return None
-    return sep.join(saida)
+    if len(linhas) >= 3 and all(FIM.search(l.strip()) and lag(W, l) <= lim + 60 for l in linhas):
+        return sep.join(linhas)
+    pal = ' '.join(linhas).split()
+    if not pal:
+        return sep.join(linhas)
+    K = 2 if k_en <= 1 else min(4, max(3, k_en)) if k_en >= 4 else 3
+    tot = lag(W, ' '.join(pal))
+    kmin = min(k_en, K, len(pal))
+    if tot <= 0.5 * lim:
+        kmin = 1
+    for k in range(max(kmin, -(-tot // lim)), K + 1):
+        cuts = divide(W, tuple(pal), k, lim)
+        if cuts is not None:
+            out, ini = [], 0
+            for j in cuts + (len(pal),):
+                out.append(' '.join(pal[ini:j])); ini = j
+            return sep.join(out)
+    return None
 
 
 def main():
@@ -117,11 +102,12 @@ def main():
         out = [rows[0]]
         for r in rows[1:]:
             en, pt = r[0], r[1]
-            simples = '~n' not in pt or not re.search(r'~n~n|^~n|~n$', pt)
+            simples = not re.search(r'~n~n|^~n|~n$|\n\n|^\n|\n$', pt)
             if ESPECIAL.search(pt.replace('~n', '')) or not simples:
                 out.append(r); continue
             tot += 1
-            novo = quebra(W, pt.replace('~n', '\n'), lim, '~n')
+            real = '\n' in pt  # SetSelif usa \n real; legendas usam ~n: a saída mantém o mesmo separador
+            novo = quebra(W, pt.replace('~n', '\n'), lim, '\n' if real else '~n', en.count('~n') + en.count('\n') + 1)
             if novo is None:
                 nao.append(pt.replace('~n', '|')); out.append(r); continue
             if novo != pt:
@@ -139,7 +125,7 @@ def main():
                 if ESPECIAL.search(pt.replace('\\n', ' ')):
                     g.write(lin + '\n'); continue
                 tot += 1
-                novo = quebra(W, pt.replace('\\n', '\n'), lim, '\\n')
+                novo = quebra(W, pt.replace('\\n', '\n'), lim, '\\n', en.count('\\n') + 1)
                 if novo is None:
                     nao.append(pt); g.write(lin + '\n'); continue
                 if novo != pt:
