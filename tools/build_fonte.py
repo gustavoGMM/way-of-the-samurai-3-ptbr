@@ -21,10 +21,12 @@ sys.path.insert(0, os.path.join(ROOT, 'src', 'wos3_adotado'))
 import wos3_bra as B  # noqa: E402
 import wos3_sx as S  # noqa: E402
 from wos3_fonte import fonte as F  # noqa: E402
+from wos3_texto import gametext as G  # noqa: E402
 
 ORIGINAL_SHA256 = '834dfccf819dbf5cba771987c391e80fdbb1cd4911f72531fcdca32163d5f300'
 NIF = 'US\\Font\\FontTexture.nif'
 DB = 'US\\Font\\FontDatabase.l'
+GT = 'US\\GameText\\GameText.l'
 TESTE = 'Não é você, João! Ação à luz. Ânimo, Épico, Íris, Órfão, Útil, Cão, Çà, ê ô ü Õ Ã'
 
 
@@ -66,6 +68,23 @@ def trocas_de_script(f, ents, trad):
     return repl, [k for k in trad if k not in usadas]
 
 
+def ler_tsv(caminho):
+    """id<TAB>texto, uma por linha; '\\n' vira quebra de linha real. Linhas vazias/# ignoradas."""
+    m = {}
+    with open(caminho, encoding='utf-8') as f:
+        for n, linha in enumerate(f, 1):
+            linha = linha.rstrip('\n').rstrip('\r')
+            if not linha.strip() or linha.startswith('#'):
+                continue
+            i, _, t = linha.partition('\t')
+            if not i.isdigit() or not _:
+                sys.exit('%s:%d linha inválida' % (caminho, n))
+            if int(i) in m:
+                sys.exit('%s:%d ID %s repetido' % (caminho, n, i))
+            m[int(i)] = t.replace('\\n', '\n')
+    return m
+
+
 def write_png(path, rows, scale=4):
     h, w = len(rows), len(rows[0])
     raw = b''.join(b'\0' + bytes(v for v in r for _ in range(scale)) for r in rows for _ in range(scale))
@@ -82,6 +101,7 @@ def main():
     ap.add_argument('--us-bra', required=True)
     ap.add_argument('--saida', required=True)
     ap.add_argument('--csv', help='opcional: aplica também estas falas (teste in-game)')
+    ap.add_argument('--gametext', help='opcional: TSV id<TAB>texto com a tradução do GameText.l')
     ap.add_argument('--aceitar-hash-desconhecido', action='store_true')
     a = ap.parse_args()
     src = a.us_bra
@@ -101,6 +121,16 @@ def main():
             extra, nao = trocas_de_script(f, ents2, ler_csv(a.csv))
         rep['scripts_alterados'] = len(extra)
         rep['falas_nao_encontradas'] = len(nao)
+    if a.gametext:
+        with open(src, 'rb') as f:
+            _h, _e, ents3 = B.read_toc(f, os.path.getsize(src))
+            gt0 = B.read_file(f, {e.name: e for e in ents3}[GT])
+        charset = {r[0] for r in F.FontDb(db1).recs}
+        trad = ler_tsv(a.gametext)
+        gt1, avisos = G.apply(gt0, trad, charset)
+        extra[GT] = gt1
+        rep['gametext_traduzidos'] = len(trad)
+        rep['gametext_avisos'] = avisos
     dst = os.path.join(a.saida, 'US.bra')
     trocas = {NIF: nif1, DB: db1, **extra}
     B.pack(src, trocas, dst)
