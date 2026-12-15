@@ -76,3 +76,5 @@ Agentes em `.claude/agents/`. Agentes de domínio (tradutor, revisor de localiza
 ## Postura esperada (para o próprio Claude Code)
 
 Aja como engenheiro sênior responsável pela saúde de longo prazo: prefira a solução mais simples; questione complexidade e dependências, explicando o trade-off antes de executar; apresente alternativas e consequências antes de decidir em dúvidas importantes; documente decisões relevantes em ADR; registre erros não óbvios em `context/troubleshooting.md`; **não invente funcionalidades de ferramentas** — verifique a documentação.
+
+<!-- 2026-12-15 --> Instalado: falas Transition (MT offline, ADR-004), falas de cena .sx (SetTelopTable/SetTalkSelect/SetSelif/InfoPlate), GameText completo, AccessroyText, NPCNameData, DefinitionToseiString (trabalhos). Pendente: 32 scripts .sx (opcodes 0x33/0x53), texturas da UI, .exe (autorizado pelo dono em 2026-12-15, fazer backup .original), SkillName (nomes romaji mantidos).

@@ -22,6 +22,8 @@ import wos3_bra as B  # noqa: E402
 import wos3_sx as S  # noqa: E402
 from wos3_fonte import fonte as F  # noqa: E402
 from wos3_texto import gametext as G  # noqa: E402
+from wos3_texto import tabelas2 as T2
+S.FUNCOES_TEXTO = S.FUNCOES_TEXTO | {'SetSelif', 'InfoPlate'}  # falas de parceiros e avisos de fase
 from wos3_texto import tabelas as T  # noqa: E402
 from wos3_ai import blob as AI  # noqa: E402
 
@@ -166,6 +168,9 @@ def main():
     ap.add_argument('--csv', help='opcional: aplica também estas falas (teste in-game)')
     ap.add_argument('--gametext', help='opcional: TSV id<TAB>texto com a tradução do GameText.l')
     ap.add_argument('--itens', help='opcional: TSV idx<TAB>nome<TAB>descrição<TAB>mensagem (ItemName.l)')
+    ap.add_argument('--acessorios', help='opcional: TSV en<TAB>pt (AccessroyText.l)')
+    ap.add_argument('--trabalhos', help='opcional: TSV en<TAB>pt (DefinitionToseiString.l)')
+    ap.add_argument('--npcnomes', help='opcional: TSV en<TAB>pt (NPCNameData.l)')
     ap.add_argument('--armas', help='opcional: TSV idx<TAB>nome (Bladename.l)')
     ap.add_argument('--falas', help='opcional: TSV en<TAB>pt (tradução por texto das falas de Transition\\\\*.l)')
     ap.add_argument('--aceitar-hash-desconhecido', action='store_true')
@@ -210,6 +215,34 @@ def main():
                 trad = ler_tsv(a.armas)
                 extra[ARMAS] = T.apply_armas(B.read_file(f, by4[ARMAS]), trad, charset)
                 rep['armas_traduzidas'] = len(trad)
+    for opc, caminho, cls in ((a.acessorios, 'US\\Accessory\\AccessroyText.l', 'Accessory'),
+                              (a.npcnomes, 'US\\NPCName\\NPCNameData.l', 'NpcNames'),
+                              (a.trabalhos, 'US\\Transition\\DefinitionToseiString.l', 'Trabalhos')):
+        if not opc:
+            continue
+        charset = {r[0] for r in F.FontDb(db1).recs}
+        mem = {}
+        for linha in open(opc, encoding='utf-8'):
+            linha = linha.rstrip('\n')
+            if '\t' in linha:
+                k, v = linha.split('\t', 1)
+                mem[k] = v.replace('\\n', '\n')
+        with open(src, 'rb') as f:
+            _h, _e, ents6 = B.read_toc(f, os.path.getsize(src))
+            raw6 = B.read_file(f, {e.name: e for e in ents6}[caminho])
+        tb = getattr(T2, cls)(raw6)
+        subs = {}
+        for i, t in enumerate(tb.strings()):
+            if t in mem and mem[t] != t:
+                novo = mem[t]
+                faltam = {c for c in novo if c != '\n' and ord(c) not in charset}
+                if faltam:
+                    raise SystemExit('%s: caracteres sem glifo %r em %r' % (caminho, faltam, novo))
+                if novo.count('\n') != t.count('\n'):
+                    raise SystemExit('%s: quebras de linha diferentes em %r' % (caminho, t))
+                subs[i] = novo
+        extra[caminho] = tb.build(subs)
+        rep[cls + '_traduzidos'] = len(subs)
     if a.falas:
         charset = {r[0] for r in F.FontDb(db1).recs}
         mem = ler_memoria(a.falas)
