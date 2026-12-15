@@ -19,10 +19,15 @@ FUNC = set('o a os as um uma uns umas de da do das dos em na no nas nos e ou que
 ESPECIAL = re.compile(r'%|~|[①-⑭▼▲▶◀↵]|\^')
 
 
+ESPACO = 10
+
+
 def carrega(caminho):
     raw = open(caminho, 'rb').read()
     n = struct.unpack_from('<H', raw, 0)[0]
-    return {struct.unpack_from('<4H', raw, 8 + 8 * i)[0]: struct.unpack_from('<4H', raw, 8 + 8 * i)[3] for i in range(n)}
+    W = {struct.unpack_from('<4H', raw, 8 + 8 * i)[0]: struct.unpack_from('<4H', raw, 8 + 8 * i)[3] for i in range(n)}
+    W[0x20] = ESPACO  # o build estreita o espaço (build_fonte --espaco)
+    return W
 
 
 def lag(W, s):
@@ -78,7 +83,7 @@ def quebra(W, texto, lim, sep='\n', k_en=1):
         return sep.join(linhas)
     K = 2 if k_en <= 1 else min(4, max(3, k_en)) if k_en >= 4 else 3
     tot = lag(W, ' '.join(pal))
-    kmin = min(k_en, K, len(pal))
+    kmin = min(k_en, K, len(pal), 2)  # prefere 2 linhas: a caixa mostra ~2 por vez e rola o resto
     if tot <= 0.5 * lim:
         kmin = 1
     for k in range(max(kmin, -(-tot // lim)), K + 1):

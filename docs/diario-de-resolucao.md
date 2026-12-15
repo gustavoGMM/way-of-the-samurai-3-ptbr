@@ -62,3 +62,8 @@ Formato: **Sintoma → Causa → Solução → Onde está o código → Estado.*
 2. Rótulo "Tempo de Jogo" da tela Salvar estoura a caixa (origem não achada; provavelmente textura).
 3. Confirmação in-game do dono: espaço 10, quebras, teclado de nomes, mapa.
 4. Opcional: TitleUI_3, revisão de qualidade da MT, glossário (G3), IDs estáveis (ADR-002), testes das ferramentas novas, hooks.
+
+### 2026-12-15 (tarde) — Falas ainda "quebradas" com espaço 10
+- **Sintoma:** prints com falas de 3 linhas: a caixa mostra ~2 linhas nítidas e esmaece as outras (seta para rolar). Busca na web: ninguém documentou solução para esta engine/jogo (só traduções de outros jogos).
+- **Solução:** `requebra_px.py` agora prefere 2 linhas (kmin ≤ 2) e usa espaço 10 na medição (`ESPACO`); 3 linhas só se não couber em 2 com ≤500 px. Falas com 3 linhas: 1835 → 779. Gerados `falas_mt_final7.tsv` e `sx_pt10.csv` (atuais).
+- **Estado:** instalado (US.bra sha `f5fab321…1418`); aguardando print do dono. Próximo passo se ainda ruim: reescrever à mão as ~779 de 3 linhas por tamanho, ou investigar largura máxima do wrap no motor.

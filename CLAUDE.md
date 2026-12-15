@@ -108,3 +108,5 @@ Aja como engenheiro sênior responsável pela saúde de longo prazo: prefira a s
  Instalado (US.bra sha `2d33702f…fc26`): requebra_px agora limita linhas (K=2 se EN tinha 1 linha, senão 3; máx 4 só em listas), largura ≤500 px; separador preservado (\\n real vs ~n nas cenas — antes o build 4ca347b0 podia converter \\n real em ~n nas falas SetSelif); falas longas reescritas à mão (manual9.json, manual_sx.json). Linhas extras pioravam a caixa (print do dono).
 
  Instalado (US.bra sha `cff06a34…2bae`): espaço entre palavras da fonte estreitado de 18 para 10 px do atlas (`build_fonte.py --espaco`, padrão 10; 0 = não altera). Motivo: caixas de diálogo com buracos largos entre palavras. Pendente: confirmação in-game pelo dono; exe novo (a3b07d83…) ainda não instalado.
+
+ Instalado (US.bra sha `f5fab321…1418`): requebra_px prefere 2 linhas (falas_mt_final7.tsv, sx_pt10.csv). Pasta de trabalho do dono para arquivos fora do jogo: `F:\Coisa do Claudin` (diário, CLAUDE.md, tar do repo+corpus, US.bra atual, exe novo). Atualizar lá a cada instalação.
