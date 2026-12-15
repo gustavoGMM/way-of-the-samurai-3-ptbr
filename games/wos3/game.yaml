@@ -24,3 +24,8 @@ instalado:
   backup: US.bra.original (sha256 834dfccf819dbf5cba771987c391e80fdbb1cd4911f72531fcdca32163d5f300, conferido)
   gerado_por: tools/build_fonte.py --csv traducao_falas.csv --gametext games/wos3/corpus/gametext_pt.tsv  # +473 textos de menu (GameText.l)
   atencao: "aplicar.py parte de US.bra.original e SOBRESCREVE a fonte pt-BR; nao usar junto"
+
+instalado_gl:
+  gl_bra_sha256: 0d82a0eb4385ab452003dffa496f768d4e401fbba953bac11daef76fd472d3ea
+  backup: GL.bra.original (sha256 5750421b692162016282d0eae652af5059c370a6086c56a67ff7652a7c9a36b9)
+  gerado_por: tools/build_ui.py --rotulos games/wos3/corpus/langsprites_pt.json  # US\\LangSprites.nif: menu inicial e modo de tela
