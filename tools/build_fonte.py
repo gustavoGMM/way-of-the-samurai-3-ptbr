@@ -168,6 +168,7 @@ def main():
     ap.add_argument('--csv', help='opcional: aplica também estas falas (teste in-game)')
     ap.add_argument('--gametext', help='opcional: TSV id<TAB>texto com a tradução do GameText.l')
     ap.add_argument('--itens', help='opcional: TSV idx<TAB>nome<TAB>descrição<TAB>mensagem (ItemName.l)')
+    ap.add_argument('--nifs', help='opcional: pasta com NIFs de UI já editados (X.nif -> US\\UI\\X.nif)')
     ap.add_argument('--acessorios', help='opcional: TSV en<TAB>pt (AccessroyText.l)')
     ap.add_argument('--trabalhos', help='opcional: TSV en<TAB>pt (DefinitionToseiString.l)')
     ap.add_argument('--npcnomes', help='opcional: TSV en<TAB>pt (NPCNameData.l)')
@@ -243,6 +244,17 @@ def main():
                 subs[i] = novo
         extra[caminho] = tb.build(subs)
         rep[cls + '_traduzidos'] = len(subs)
+    if a.nifs:
+        with open(src, 'rb') as f:
+            _h, _e, entsN = B.read_toc(f, os.path.getsize(src))
+        nomes = {e.name for e in entsN}
+        for fn in sorted(os.listdir(a.nifs)):
+            alvo = 'US\\UI\\' + fn
+            if fn.endswith('.nif') and alvo in nomes:
+                extra[alvo] = open(os.path.join(a.nifs, fn), 'rb').read()
+                rep.setdefault('nifs_ui', []).append(fn)
+            else:
+                raise SystemExit('NIF desconhecido: ' + fn)
     if a.falas:
         charset = {r[0] for r in F.FontDb(db1).recs}
         mem = ler_memoria(a.falas)
