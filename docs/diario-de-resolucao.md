@@ -101,3 +101,6 @@ Formato: **Sintoma → Causa → Solução → Onde está o código → Estado.*
 ## 2026-12-15 — Instalador validado pelo dono em instalação limpa
 - O dono fez backup da pasta modificada, desinstalou o jogo, baixou de novo pela Steam (versão virgem) e rodou o instalador BETA 1.0: "funciona top" (relato do dono).
 - Passa a estar testado: instalação limpa real no PC do dono. Seguem não verificados por mim: jogo com jogo aberto (exe travado), outras máquinas, SmartScreen.
+
+## 2026-12-15 — Aprendizados e prompt de novo projeto
+- Criado `docs/aprendizados-e-prompt-novo-projeto.md` (método, armadilhas, decisões do instalador, regras do dono, prompt inicial para outro jogo). Análise de 60 fps: só pesquisa na comunidade (jogo travado em 30 fps, combate quebra); nada implementado.
