@@ -10,6 +10,10 @@ SUBS = [
     (r'\b[Aa]taques Blunt\b', lambda m: m.group(0)[:-5] + 'contundentes'),
     (r'\b([Aa])taque Blunt\b', lambda m: m.group(1) + 'taque Contundente'),
     (r'\bBlunt\b', 'Contundente'),
+    (r'"Pulling"', '"Puxar"'), (r'"Pushing"', '"Empurrar"'), (r'"Targets"', '"Alvos"'), (r'"Kicking"', '"Chutes"'),
+    (r'"Parrying"', '"Aparar"'), (r'"Fighting"', '"Luta"'), (r'"Switching Targets"', '"Mudar de Alvo"'),
+    (r'"Skills Matched"', '"Hab. Compatíveis"'), (r'"Skills Learned"', '"Hab. Aprendidas"'), (r'"Skills"', '"Habilidades"'),
+    (r'"Apologizing"', '"Pedir Desculpas"'), (r'Pare se for embora!', 'Pare com isso!'),
     (r'Glimpse of Death', 'Vislumbre da Morte'), (r'Instant Kills?', 'Morte Instantânea'), (r'Chain Kill', 'Morte em Cadeia'),
 ]
 

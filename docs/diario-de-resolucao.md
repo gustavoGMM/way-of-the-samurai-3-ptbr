@@ -82,3 +82,10 @@ Formato: **Sintoma → Causa → Solução → Onde está o código → Estado.*
 - **Causa:** `requebra_px` só preservava listas com ≥3 linhas e remontava o resto por DP ignorando limites de frase.
 - **Solução:** `quebra()` agora (1) preserva listas de ≥2 linhas terminadas em pontuação; (2) divide em frases (`frases()`, com abreviações Sr./Dr.…) e, com 2–3 frases cabendo ≤ lim+20 px cada, põe uma por linha (se o EN tinha ≥2 linhas, ou se o total > 0,5·lim); (3) senão cai no DP anterior. Saída: `falas_mt_final8.tsv`, `sx_pt11.csv` (atuais).
 - **Estado:** instalado (US.bra sha `985a2682…e6fe`); aguardando print do dono.
+
+### 2026-12-15 (fim da tarde) — Fechamento das pendências
+- **Exe novo instalado** (sha `a3b07d83…67cd`; jogo fechado): "Controle %d", "Líder de Prog.", aviso de remapear teclas, "Date"→"Data". Backup `.original` mantido.
+- **"Tempo de Jogo" da tela Salvar:** a única origem no US.bra é GameText id 1232 "Tempo Total de Jogo" (a textura não existe; o rótulo estourava a caixa). Encurtado para "Tempo Total" em `gametext_pt_final.tsv`.
+- **Restos de inglês/erros da MT:** `corrige_termos.py` ganhou Pulling/Pushing/Targets/Kicking/Parrying/Fighting/Switching Targets/Skills*/Apologizing e "Pare se for embora!"→"Pare com isso!" (era "Knock it off!"). Auditoria de falas por palavras inglesas: só falsos positivos além desses.
+- **Estado:** US.bra instalado sha `808193897d36…b3db` (falas_mt_final9.tsv, sx_pt12.csv). Aguardando confirmação in-game do dono.
+- **Pendente (opcional):** palavras de fundo do título (TitleUI_3), revisão de qualidade geral da MT (estilo/glossário G3), IDs estáveis (ADR-002), testes das ferramentas novas, hooks.

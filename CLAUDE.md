@@ -112,3 +112,5 @@ Aja como engenheiro sênior responsável pela saúde de longo prazo: prefira a s
  Instalado (US.bra sha `f5fab321…1418`): requebra_px prefere 2 linhas (falas_mt_final7.tsv, sx_pt10.csv). Pasta de trabalho do dono para arquivos fora do jogo: `F:\Coisa do Claudin` (diário, CLAUDE.md, tar do repo+corpus, US.bra atual, exe novo). Atualizar lá a cada instalação.
 
  Instalado (US.bra sha `985a2682…e6fe`): regra do dono "uma frase por linha; opções uma embaixo da outra; frase não invade outra linha" (requebra_px `frases()`; falas_mt_final8.tsv, sx_pt11.csv). Detalhes no diário.
+
+ Instalado (US.bra sha `80819389…b3db` + exe `a3b07d83…67cd`): exe novo instalado (jogo fechado); "Tempo Total" (id 1232); correções de termos em tutoriais (falas_mt_final9.tsv, sx_pt12.csv). Pendente: confirmação in-game, TitleUI_3, revisão MT, ADR-002, testes, hooks.
