@@ -25,6 +25,7 @@ HDR = 0x14
 OPS0 = {0x00, 0x20, 0x30, 0x31, 0x32, 0x34, 0x35, 0x36, 0x37, 0x51, 0x52, 0x54}
 OPS4 = {0x21, 0x23, 0x24, 0x25}
 OPSNAME = {0x38, 0x39, 0x50}
+OPS2 = {0x33, 0x53}  # EXTENSÃO (2026-12-15): opcode + u16 (decifrado em 32 scripts); ver README
 # funcoes cujo texto aparece na tela
 FUNCOES_TEXTO = {'SetTelopTable', 'SetTalkSelect'}
 
@@ -46,6 +47,8 @@ def parse(b):
             toks.append(Tok(op)); pos += 1
         elif op in OPS4:
             toks.append(Tok(op, raw=b[pos + 1:pos + 5])); pos += 5
+        elif op in OPS2:
+            toks.append(Tok(op, raw=b[pos + 1:pos + 3])); pos += 3
         elif op == 0x22:
             n = struct.unpack('<H', b[pos + 1:pos + 3])[0]
             toks.append(Tok(op, text=b[pos + 3:pos + 3 + 2 * n].decode('utf-16le'))); pos += 3 + 2 * n
@@ -65,6 +68,8 @@ def size_of(t):
         return 1
     if t.op in OPS4:
         return 5
+    if t.op in OPS2:
+        return 3
     if t.op == 0x22:
         return 3 + 2 * len(t.text)
     return 3 + (len(t.name) if t.name is not None else 0)
@@ -136,6 +141,8 @@ def build(b, toks_old, toks_new):
             L = pos[target[i]] - (pos[i] + 5)
             out += bytes([0x23]) + struct.pack('<i', L)
         elif t.op in OPS4:
+            out += bytes([t.op]) + t.raw
+        elif t.op in OPS2:
             out += bytes([t.op]) + t.raw
         elif t.op == 0x22:
             out += bytes([0x22]) + struct.pack('<H', len(t.text)) + t.text.encode('utf-16le')

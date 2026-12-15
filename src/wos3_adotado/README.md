@@ -26,3 +26,4 @@ Não declarada e autoria desconhecida. **Pendente:** o dono confirmar a origem a
 ## Segurança
 
 Nunca execute estes scripts dentro da pasta do jogo ou sobre o `US.bra` original: trabalhe em cópia. `aplicar.py` escreve no `US.bra` que está na mesma pasta que ele — por isso **não deve ser rodado sem aprovação explícita do dono** (princípio 2 do `CLAUDE.md`).
+- Extensão em src/wos3_adotado/wos3_sx.py (2026-12-15): OPS2 = {0x33,0x53} (opcode + u16) — os 32 scripts antes ilegíveis agora parseiam e reconstroem idênticos.
