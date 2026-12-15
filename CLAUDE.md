@@ -114,3 +114,5 @@ Aja como engenheiro sênior responsável pela saúde de longo prazo: prefira a s
  Instalado (US.bra sha `985a2682…e6fe`): regra do dono "uma frase por linha; opções uma embaixo da outra; frase não invade outra linha" (requebra_px `frases()`; falas_mt_final8.tsv, sx_pt11.csv). Detalhes no diário.
 
  Instalado (US.bra sha `80819389…b3db` + exe `a3b07d83…67cd`): exe novo instalado (jogo fechado); "Tempo Total" (id 1232); correções de termos em tutoriais (falas_mt_final9.tsv, sx_pt12.csv). Pendente: confirmação in-game, TitleUI_3, revisão MT, ADR-002, testes, hooks.
+
+ Instalador BETA 1.0 pronto (tools/instalador, ADR-006, docs/instalador-tecnico.md): testado em Linux e no Windows real em pasta de teste (instalar/restaurar/reinstalar, conteúdo idêntico, save intacto). Não testado: abrir o jogo com a instalação do instalador. Sem layout Xbox no projeto.

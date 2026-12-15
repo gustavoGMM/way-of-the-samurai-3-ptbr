@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Way of the Samurai 3 — Tradução Brasileira (BETA)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--tinta:#0e0c0b;--papel:#ece3cf;--papel2:#d9cdb2;--verm:#b3261e;--verm2:#d8362c;--ouro:#c9a54a;--cinza:#8a8172;--ok:#4f8a4b}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--tinta);color:var(--papel);font-family:"Yu Mincho","Hiragino Mincho ProN",Georgia,"Times New Roman",serif}
+body{background:
+ radial-gradient(900px 500px at 78% -10%,rgba(179,38,30,.35),transparent 60%),
+ radial-gradient(700px 400px at 5% 110%,rgba(201,165,74,.12),transparent 60%),var(--tinta)}
+.wrap{max-width:760px;margin:0 auto;padding:34px 22px 50px}
+.top{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.sol{flex:0 0 84px;height:84px}
+h1{margin:0;font-size:30px;letter-spacing:.14em;font-weight:700;line-height:1.1}
+.sub{color:var(--ouro);letter-spacing:.32em;font-size:12px;text-transform:uppercase;margin-top:8px}
+.beta{display:inline-block;margin-top:10px;padding:3px 12px;border:1px solid var(--verm2);color:#fff;background:var(--verm);font-size:12px;letter-spacing:.2em;border-radius:2px}
+.card{background:linear-gradient(180deg,rgba(236,227,207,.07),rgba(236,227,207,.03));border:1px solid rgba(201,165,74,.35);border-radius:4px;padding:22px 24px;margin-top:16px;position:relative}
+.card:before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;background:var(--verm)}
+p{line-height:1.6;margin:.2em 0 .8em;color:#d9d0bb}
+h2{margin:0 0 10px;font-size:13px;letter-spacing:.24em;color:var(--ouro);text-transform:uppercase;font-weight:600}
+.pasta{display:flex;gap:8px;margin:8px 0}
+input[type=text]{flex:1;background:rgba(0,0,0,.45);border:1px solid rgba(236,227,207,.25);color:var(--papel);padding:10px 12px;border-radius:3px;font-size:14px;font-family:Consolas,monospace}
+button{font-family:inherit;cursor:pointer;border-radius:3px;border:1px solid rgba(236,227,207,.35);background:transparent;color:var(--papel);padding:10px 16px;font-size:14px;letter-spacing:.08em}
+button:hover{border-color:var(--ouro);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.prim{background:linear-gradient(180deg,var(--verm2),var(--verm));border-color:#e4574d;color:#fff;font-size:18px;font-weight:700;letter-spacing:.3em;padding:15px 34px;box-shadow:0 6px 26px rgba(179,38,30,.4)}
+.prim:hover{filter:brightness(1.1)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid rgba(236,227,207,.3);color:#d9d0bb}
+.pill.ok{border-color:var(--ok);color:#b7e0b3}
+.pill.err{border-color:var(--verm2);color:#ffb3ad}
+.acoes{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.barra{height:12px;background:rgba(0,0,0,.5);border:1px solid rgba(236,227,207,.25);border-radius:7px;overflow:hidden;margin-top:12px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verm),var(--ouro));transition:width .25s}
+.msg{margin-top:8px;font-size:14px;color:#d9d0bb;min-height:1.4em}
+.ok-box{border-color:var(--ok)}.ok-box:before{background:var(--ok)}
+.err-box{border-color:var(--verm2)}
+.aviso{font-size:12.5px;color:var(--cinza);line-height:1.5}
+.oculto{display:none}
+.rod{margin-top:26px;text-align:center;color:var(--cinza);font-size:11.5px;letter-spacing:.12em}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <svg class="sol" viewBox="0 0 100 100" aria-hidden="true">
+   <circle cx="50" cy="50" r="38" fill="#b3261e"/>
+   <circle cx="50" cy="50" r="44" fill="none" stroke="#c9a54a" stroke-width="1.5"/>
+   <g stroke="#0e0c0b" stroke-width="3.2" stroke-linecap="round"><path d="M22 78 L78 22"/></g>
+   <path d="M20 80 L76 24" stroke="#ece3cf" stroke-width="1.4"/>
+   <rect x="14" y="76" width="14" height="5" transform="rotate(-45 21 78.5)" fill="#c9a54a"/>
+  </svg>
+  <div>
+   <h1>WAY OF THE SAMURAI 3</h1>
+   <div class="sub">Brazilian Portuguese Translation</div>
+   <span class="beta">BETA 1.0</span>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Sobre</h2>
+  <p>Tradução do jogo para o português brasileiro: menus, diálogos, cenas, itens, armas, trabalhos, textos da interface, mapa e fonte com acentos. A instalação é automática e guarda cópia dos arquivos originais para você poder desfazer tudo quando quiser.</p>
+  <p class="aviso">Seus saves e configurações não são tocados: só três arquivos do jogo são alterados (WayOfTheSamurai3.exe, US.bra e GL.bra).</p>
+ </div>
+
+ <div class="card" id="cardPasta">
+  <h2>Pasta do jogo</h2>
+  <div id="achou" class="msg">Procurando o jogo na Steam...</div>
+  <div class="pasta"><input type="text" id="pasta" spellcheck="false" placeholder="Ex.: D:\SteamLibrary\steamapps\common\Way of the Samurai 3"><button id="bVerif">Verificar</button></div>
+  <div class="aviso">Se o jogo não foi encontrado, cole aqui o caminho da pasta (na Steam: botão direito no jogo → Gerenciar → Explorar arquivos locais).</div>
+  <div class="pills" id="pills"></div>
+  <div class="acoes">
+   <button class="prim" id="bInst" disabled>INSTALAR</button>
+   <button id="bRest" disabled>Restaurar originais</button>
+  </div>
+ </div>
+
+ <div class="card oculto" id="cardProg">
+  <h2 id="tProg">Instalando</h2>
+  <div class="barra"><i id="barra"></i></div>
+  <div class="msg" id="msg"></div>
+ </div>
+
+ <div class="card ok-box oculto" id="cardOk">
+  <h2 id="okT">Tudo certo!</h2>
+  <p id="okP"></p>
+  <div class="acoes"><button id="bFechar">Fechar</button></div>
+ </div>
+
+ <div class="card err-box oculto" id="cardErr">
+  <h2>Algo deu errado</h2>
+  <p id="errP"></p>
+  <p class="aviso">Nada foi deixado pela metade: os arquivos originais foram mantidos. Se precisar, use "Verificar integridade dos arquivos" nas propriedades do jogo na Steam.</p>
+ </div>
+
+ <div class="card">
+  <h2>Aviso — versão experimental</h2>
+  <p class="aviso">Esta é uma versão experimental da tradução brasileira. Podem existir erros de tradução, inconsistências ou problemas de compatibilidade. Recomenda-se manter uma cópia de segurança dos arquivos originais (o instalador também cria uma). Projeto de fãs, sem vínculo com a Acquire ou com a Steam; é necessário possuir o jogo.</p>
+ </div>
+ <div class="rod">WAY OF THE SAMURAI 3 · TRADUÇÃO PT-BR · BETA 1.0</div>
+</div>
+<script>
+const BASE="__BASE__";
+const $=id=>document.getElementById(id);
+let ocupado=false;
+async function api(p,opt){const r=await fetch(BASE+p,opt);return r.json()}
+const nomes={"WayOfTheSamurai3.exe":"Executável","US.bra":"Textos e interface (US.bra)","GL.bra":"Título (GL.bra)"};
+async function carregar(p){
+  const q=p?("?pasta="+encodeURIComponent(p)):"";
+  const e=await api("/api/estado"+q);
+  $("pasta").value=e.pasta||"";
+  const pills=$("pills");pills.innerHTML="";
+  let pronto=false,traduzido=false;
+  if(e.arquivos){
+    pronto=e.arquivos.every(a=>a.estado==="original"||a.estado==="traduzido"||(a.estado==="desconhecido"&&a.backup));
+    traduzido=e.arquivos.every(a=>a.estado==="traduzido");
+    e.arquivos.forEach(a=>{
+      const s=document.createElement("span");
+      let t={original:"original",traduzido:"traduzido",desconhecido:a.backup?"modificado (há backup)":"versão desconhecida",ausente:"ausente"}[a.estado];
+      s.className="pill "+(a.estado==="desconhecido"&&!a.backup?"err":(a.estado==="traduzido"?"ok":""));
+      s.textContent=(nomes[a.nome]||a.nome)+": "+t;pills.appendChild(s);
+    });
+  }
+  if(e.pasta&&e.arquivos){$("achou").textContent=(e.candidatos&&e.candidatos.length?"Jogo encontrado automaticamente: ":"Pasta selecionada: ")+e.pasta;}
+  else if(e.aviso){$("achou").textContent=e.aviso}
+  else{$("achou").textContent="Não encontrei o jogo automaticamente. Informe a pasta abaixo."}
+  $("bInst").disabled=!(pronto&&!ocupado);
+  $("bInst").textContent=traduzido?"REINSTALAR":"INSTALAR";
+  const temBk=e.arquivos&&e.arquivos.some(a=>a.backup||a.estado==="original");
+  $("bRest").disabled=!(e.arquivos&&!ocupado&&(traduzido||e.arquivos.some(a=>a.backup)));
+  if(e.arquivos&&!pronto){$("achou").textContent+=" — os arquivos não são da versão Steam suportada; nada será alterado."}
+}
+async function rodar(acao,titulo,okT,okP){
+  ocupado=true;$("bInst").disabled=true;$("bRest").disabled=true;
+  ["cardOk","cardErr"].forEach(i=>$(i).classList.add("oculto"));
+  $("cardProg").classList.remove("oculto");$("tProg").textContent=titulo;
+  const r=await api("/api/"+acao,{method:"POST",body:JSON.stringify({pasta:$("pasta").value})});
+  if(!r.ok){mostraErro(r.erro);return}
+  const t=setInterval(async()=>{
+    const s=await api("/api/progresso");
+    $("barra").style.width=Math.round(s.pct*100)+"%";$("msg").textContent=s.msg;
+    if(s.fim){clearInterval(t);ocupado=false;
+      if(s.erro){mostraErro(s.erro)}else{$("barra").style.width="100%";$("okT").textContent=okT;$("okP").textContent=okP;$("cardOk").classList.remove("oculto")}
+      carregar($("pasta").value)}
+  },400);
+}
+function mostraErro(m){ocupado=false;$("errP").textContent=m;$("cardErr").classList.remove("oculto");carregar($("pasta").value)}
+$("bInst").onclick=()=>rodar("instalar","Instalando...","Instalação concluída!","A tradução foi instalada. Abra o jogo pela Steam normalmente. Para desfazer, abra este instalador de novo e use \"Restaurar originais\".");
+$("bRest").onclick=()=>rodar("restaurar","Restaurando...","Originais restaurados","Os arquivos originais do jogo voltaram. A tradução foi removida.");
+$("bVerif").onclick=()=>carregar($("pasta").value);
+$("bFechar").onclick=async()=>{try{await api("/api/sair")}catch(e){};document.body.innerHTML="<div style='padding:60px;text-align:center'>Pode fechar esta aba.</div>"};
+setInterval(()=>{if(!ocupado)api("/api/progresso")},5000);
+carregar("");
+</script>
+</body>
+</html>

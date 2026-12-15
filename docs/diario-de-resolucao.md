@@ -89,3 +89,11 @@ Formato: **Sintoma → Causa → Solução → Onde está o código → Estado.*
 - **Restos de inglês/erros da MT:** `corrige_termos.py` ganhou Pulling/Pushing/Targets/Kicking/Parrying/Fighting/Switching Targets/Skills*/Apologizing e "Pare se for embora!"→"Pare com isso!" (era "Knock it off!"). Auditoria de falas por palavras inglesas: só falsos positivos além desses.
 - **Estado:** US.bra instalado sha `808193897d36…b3db` (falas_mt_final9.tsv, sx_pt12.csv). Aguardando confirmação in-game do dono.
 - **Pendente (opcional):** palavras de fundo do título (TitleUI_3), revisão de qualidade geral da MT (estilo/glossário G3), IDs estáveis (ADR-002), testes das ferramentas novas, hooks.
+
+## 2026-12-15 — Instalador BETA 1.0 (WAY_OF_THE_SAMURAI_3_BETA_INSTALLER.exe)
+- **Pedido:** instalador único para quem tem o jogo na Steam aplicar todas as melhorias.
+- **Solução:** ADR-006 (Go stdlib, UI HTML local em 127.0.0.1 aberta no navegador). Patch por delta (tools/gera_patch.py, 3,2 MB bz2) embutido; só diferenças, sem arquivos completos do jogo. Backups `.original`, manifesto `ptbr_manifesto.json`, rollback, restauração. Código: tools/instalador/, doc: docs/instalador-tecnico.md.
+- **Testes executados:** Linux (cópias dos originais): instalar, reinstalar, restaurar, recusa com arquivo adulterado sem backup, pasta errada; US.bra/GL.bra sem nenhuma entrada diferente da build do dono. Windows real (pasta `F:\Coisa do Claudin\teste_jogo`): exe abre, detecta o jogo real na Steam, INSTALAR, Restaurar originais, REINSTALAR; US.bra descomprimido idêntico (0 de 5474 entradas diferentes), exe = a3b07d83…, save_teste.dat intacto.
+- **NÃO testado:** abrir o jogo com a instalação do instalador; jogo aberto travando o exe; SmartScreen (exe sem assinatura); máquina sem o jogo.
+- **Xbox:** nenhum layout/ícone Xbox foi desenvolvido neste projeto (ícones são nativos do jogo); nada incluído.
+- **Estado:** instalador em `F:\Coisa do Claudin\Instalador_BETA_1.0\`. Jogo real do dono não foi tocado nesta etapa.
