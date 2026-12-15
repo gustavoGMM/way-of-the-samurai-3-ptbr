@@ -164,6 +164,7 @@ def write_png(path, rows, scale=4):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--espaco', type=int, default=10, help='largura do espaço no atlas (original 18; 0 = não altera)')
     ap.add_argument('--us-bra', required=True)
     ap.add_argument('--saida', required=True)
     ap.add_argument('--csv', help='opcional: aplica também estas falas (teste in-game)')
@@ -187,6 +188,13 @@ def main():
         by = {e.name: e for e in ents}
         nif0, db0 = B.read_file(f, by[NIF]), B.read_file(f, by[DB])
     nif1, db1, rep = F.apply(nif0, db0)
+    # Espaço entre palavras mais estreito (18 -> ESPACO px do atlas): a fonte é condensada e o
+    # espaço original deixava as falas pt-BR com buracos largos entre as palavras.
+    _db = F.FontDb(db1)
+    _sp = _db.find(0x20)
+    if _sp is not None and a.espaco:
+        _sp[3] = a.espaco
+        db1 = _db.to_bytes()
     extra = {}
     if a.csv:
         with open(src, 'rb') as f:
