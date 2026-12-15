@@ -59,8 +59,8 @@ Agentes em `.claude/agents/`. Agentes de domínio (tradutor, revisor de localiza
 
 - **Fase 0 (fundação):** concluída ao criar este repositório. Pendente: hooks de proteção (precisa ler a documentação oficial de hooks do Claude Code antes; não presumir o formato).
 - **G0/G1/início G2 do WotS3:** feitos — ver [`games/wos3/profile.md`](games/wos3/profile.md).
-- **Bloqueio principal:** a fonte do jogo não tem á ã í ó õ ú. Sem resolver isso, não há pt-BR legível.
-- **Próximos passos:** (1) hash de `US.bra.original` vs `US.bra`; (2) decifrar instruções `0x33`/`0x53` dos `.sx`; (3) extratores das tabelas `.l`; (4) investigar o atlas da fonte (`FontTexture.nif`, `FontDatabase.l`); (5) spike de ~100 linhas com teste in-game.
+- **Fonte (antigo bloqueio):** RESOLVIDO e validado in-game em 2026-12-14. `src/wos3_fonte/` + `tools/build_fonte.py` acrescentam 26 glifos pt-BR; o dono viu á ã í ó õ ú ç é ê à ô na abertura. Falta conferir as maiúsculas acentuadas na tela.
+- **Próximos passos:** (1) decifrar instruções `0x33`/`0x53` dos `.sx` (32 scripts); (2) extratores das tabelas `.l` e de `InfoPlate`; (3) migrar o CSV (chave = texto) para IDs estáveis; (4) glossário/personagens/estilo (G3); (5) spike de ~100 linhas. Hash de `US.bra.original` conferido = original. `aplicar.py` não deve ser usado junto: sobrescreve a fonte.
 
 ## O que este projeto proíbe explicitamente
 
