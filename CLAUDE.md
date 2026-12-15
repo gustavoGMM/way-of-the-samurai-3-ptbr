@@ -96,3 +96,5 @@ Aja como engenheiro sênior responsável pela saúde de longo prazo: prefira a s
  Instalado (US.bra sha `0486a352…d0b7`): auditoria de quebras — requebra_falas.py agora pode aumentar o nº de linhas (até 4) quando a linha passa de ~34 caracteres (962 falas NPC + 265 falas de cena `sx_pt7.csv`); build_fonte ignora \\n na checagem de códigos das falas.
 
  Exe novo pronto (sha `a3b07d83…67cd`), NÃO instalado (jogo aberto trava o arquivo): +Controle %d, Líder de Prog., aviso de remapear teclas, 'Data'. Instalar com o jogo fechado.
+
+ CAUSA DO "Runtime Error"/crash ao pular a intro (2026-12-15): `wos3_sx.build` não atualizava o campo de cabeçalho em +8 (tamanho do código sem 0..3 bytes de preenchimento) em ~75% dos scripts; scripts que encolhiam faziam o VM ler além do fim (AV em VA 0x55daf3 com pc lixo). Confirmado: US.bra sem os .sx modificados não crasha. Corrigido (+8 = code − folga original; +12 = code). US.bra sha `58aa8f5d…71eb` instalado; aguardando teste do dono. O exe novo (a3b07d83…) segue não instalado.

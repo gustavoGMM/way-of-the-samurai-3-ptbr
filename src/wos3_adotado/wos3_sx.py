@@ -152,9 +152,12 @@ def build(b, toks_old, toks_new):
             out += bytes([t.op]) + struct.pack('<h', len(t.name)) + t.name
     code = len(out) - HDR
     old_code = len(b) - HDR
-    for off in (8, 12):
-        if struct.unpack('<I', b[off:off + 4])[0] == old_code:
-            out[off:off + 4] = struct.pack('<I', code)
+    # CORREÇÃO (2026-12-15): o campo em 8 é o tamanho do código SEM o preenchimento final (0..3 bytes menor
+    # que o de 12). Antes só era atualizado se igual a old_code; nos outros 3/4 dos scripts ficava velho e,
+    # quando o script encolhia, o interpretador lia além do fim (crash ao pular a intro).
+    folga = old_code - struct.unpack('<I', b[8:12])[0]
+    out[8:12] = struct.pack('<I', code - folga)
+    out[12:16] = struct.pack('<I', code)
     return bytes(out)
 
 
