@@ -1,0 +1,43 @@
+# --- Conteúdo do jogo (protegido por copyright): NUNCA commitar ---
+*.bra
+*.bra.*
+*.nif
+*.ogg
+*.wmv
+*.exe
+*.dll
+*.original
+*.novo
+
+# --- Dados de trabalho por jogo (corpora, cópias, builds, relatórios) ---
+games/*/work/
+games/*/build/
+games/*/corpus/
+games/*/originals/
+games/*/reports/
+games/*/tm.jsonl
+
+# --- Planilhas/CSVs com texto do jogo ---
+traducao_falas.csv
+*.corpus.csv
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# --- Segredos ---
+.env
+.env.*
+*.key
+*token*
+
+# --- Sistema / editores ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
