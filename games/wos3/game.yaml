@@ -20,7 +20,7 @@ notes: Conteúdo do jogo e backups NUNCA entram no git (ver .gitignore).
 
 # Teste in-game da fonte (2026-12-14): US.bra instalado = fonte pt-BR + 3 falas de teste (abertura)
 instalado:
-  us_bra_sha256: 4ce075397ea829e1815478ac1ef0012f0786b74fa877b1b6948060bd06fab491
+  us_bra_sha256: 29b694ba053383f3d4449d34190d2f54f4987d983e0bf3d45cc747318bdad25e
   backup: US.bra.original (sha256 834dfccf819dbf5cba771987c391e80fdbb1cd4911f72531fcdca32163d5f300, conferido)
   gerado_por: tools/build_fonte.py --csv traducao_falas.csv --gametext games/wos3/corpus/gametext_pt.tsv  # +473 textos de menu (GameText.l)
   atencao: "aplicar.py parte de US.bra.original e SOBRESCREVE a fonte pt-BR; nao usar junto"

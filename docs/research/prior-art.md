@@ -28,3 +28,6 @@ Legenda: ✔ verificado diretamente · ◐ visto em listagem/busca de terceiros 
 | GDRE Tools | Godot | Idem |
 | GalTransl (conceitos: dicionário por personagem, cache, retomada) | Contexto/IA | Copiar conceitos, não adotar |
 | Máscara de placeholders `[[LOCK_N]]` | Proteção de variáveis | Adotar a técnica (código próprio) |
+
+## Falas de NPC em `Transition\*.l` (2026-12-14)
+Busca web por ferramentas/documentação do formato `.l` de scripts de IA do WotS3 (Acquire/Gamebryo): **nada encontrado**. Formato decifrado do zero (ver `.claude/specs/falas-transition-wos3.md`); só biblioteca padrão.

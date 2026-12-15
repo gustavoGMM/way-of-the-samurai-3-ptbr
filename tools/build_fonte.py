@@ -23,6 +23,7 @@ import wos3_sx as S  # noqa: E402
 from wos3_fonte import fonte as F  # noqa: E402
 from wos3_texto import gametext as G  # noqa: E402
 from wos3_texto import tabelas as T  # noqa: E402
+from wos3_ai import blob as AI  # noqa: E402
 
 ORIGINAL_SHA256 = '834dfccf819dbf5cba771987c391e80fdbb1cd4911f72531fcdca32163d5f300'
 NIF = 'US\\Font\\FontTexture.nif'
@@ -30,6 +31,9 @@ DB = 'US\\Font\\FontDatabase.l'
 GT = 'US\\GameText\\GameText.l'
 ITENS = 'US\\Item\\ItemName.l'
 ARMAS = 'US\\Weapon\\Bladename.l'
+TRANS = 'US\\Transition\\'
+PACK = TRANS + 'AsPackFile.l'
+TRANS_FORA = {TRANS + 'DefinitionToseiString.l'}  # outro formato
 TESTE = 'Não é você, João! Ação à luz. Ânimo, Épico, Íris, Órfão, Útil, Cão, Çà, ê ô ü Õ Ã'
 
 
@@ -106,6 +110,44 @@ def ler_itens(caminho):
     return m
 
 
+def ler_memoria(caminho):
+    """en<TAB>pt por linha (\\n = quebra real, \\t = tab); tradução por texto exato."""
+    m = {}
+    un = lambda s: s.replace('\\n', '\n').replace('\\t', '\t')  # noqa: E731
+    with open(caminho, encoding='utf-8') as f:
+        for n, linha in enumerate(f, 1):
+            linha = linha.rstrip('\n').rstrip('\r')
+            if not linha.strip() or linha.startswith('#'):
+                continue
+            p = linha.split('\t')
+            if len(p) != 2:
+                sys.exit('%s:%d linha inválida (esperado en<TAB>pt)' % (caminho, n))
+            if un(p[0]) in m:
+                sys.exit('%s:%d texto repetido' % (caminho, n))
+            m[un(p[0])] = un(p[1])
+    return m
+
+
+def traduz_blob(raw, mem, charset, rotulo, avisos):
+    """Devolve (novos bytes, nº de strings trocadas); raw sem strings da memória -> (raw, 0)."""
+    b = AI.Blob(raw)
+    novo, n = list(b.strings), 0
+    for i, s in enumerate(b.strings):
+        pt = mem.get(s)
+        if pt is None:
+            continue
+        if T.placeholders(s) != T.placeholders(pt):
+            sys.exit('%s: "%s" -> códigos diferentes: %r' % (rotulo, s[:40], pt[:40]))
+        falta = sorted({c for c in pt if c != '\n' and ord(c) not in charset})
+        if falta:
+            sys.exit('%s: "%s" caracteres sem glifo: %s' % (rotulo, pt[:40], ' '.join(falta)))
+        if len(s) >= 12 and len(pt) > 1.5 * len(s):
+            avisos.append('%s: muito mais longo (%d > %d): %r' % (rotulo, len(pt), len(s), pt[:40]))
+        novo[i] = pt
+        n += 1
+    return (b.build(novo), n) if n else (raw, 0)
+
+
 def write_png(path, rows, scale=4):
     h, w = len(rows), len(rows[0])
     raw = b''.join(b'\0' + bytes(v for v in r for _ in range(scale)) for r in rows for _ in range(scale))
@@ -125,6 +167,7 @@ def main():
     ap.add_argument('--gametext', help='opcional: TSV id<TAB>texto com a tradução do GameText.l')
     ap.add_argument('--itens', help='opcional: TSV idx<TAB>nome<TAB>descrição<TAB>mensagem (ItemName.l)')
     ap.add_argument('--armas', help='opcional: TSV idx<TAB>nome (Bladename.l)')
+    ap.add_argument('--falas', help='opcional: TSV en<TAB>pt (tradução por texto das falas de Transition\\\\*.l)')
     ap.add_argument('--aceitar-hash-desconhecido', action='store_true')
     a = ap.parse_args()
     src = a.us_bra
@@ -167,6 +210,37 @@ def main():
                 trad = ler_tsv(a.armas)
                 extra[ARMAS] = T.apply_armas(B.read_file(f, by4[ARMAS]), trad, charset)
                 rep['armas_traduzidas'] = len(trad)
+    if a.falas:
+        charset = {r[0] for r in F.FontDb(db1).recs}
+        mem = ler_memoria(a.falas)
+        avisos, tot, arqs = [], 0, 0
+        with open(src, 'rb') as f:
+            _h, _e, ents5 = B.read_toc(f, os.path.getsize(src))
+            for e in ents5:
+                if not e.name.startswith(TRANS) or e.name in TRANS_FORA:
+                    continue
+                raw = B.read_file(f, e)
+                if e.name == PACK:
+                    pk = AI.Pack(raw)
+                    blocos = []
+                    for k, bl in enumerate(pk.blocks):
+                        nb, n = traduz_blob(bl, mem, charset, '%s[%d]' % (e.name, k), avisos)
+                        blocos.append(nb)
+                        tot += n
+                    novo = pk.build(blocos)
+                    if novo != raw:
+                        extra[e.name] = novo
+                        arqs += 1
+                    continue
+                novo, n = traduz_blob(raw, mem, charset, e.name, avisos)
+                if n:
+                    extra[e.name] = novo
+                    tot += n
+                    arqs += 1
+        rep['falas_memoria'] = len(mem)
+        rep['falas_strings_trocadas'] = tot
+        rep['falas_arquivos'] = arqs
+        rep['falas_avisos'] = avisos[:50]
     dst = os.path.join(a.saida, 'US.bra')
     trocas = {NIF: nif1, DB: db1, **extra}
     B.pack(src, trocas, dst)
