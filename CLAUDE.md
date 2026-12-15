@@ -60,7 +60,10 @@ Agentes em `.claude/agents/`. Agentes de domínio (tradutor, revisor de localiza
 - **Fase 0 (fundação):** concluída ao criar este repositório. Pendente: hooks de proteção (precisa ler a documentação oficial de hooks do Claude Code antes; não presumir o formato).
 - **G0/G1/início G2 do WotS3:** feitos — ver [`games/wos3/profile.md`](games/wos3/profile.md).
 - **Fonte (antigo bloqueio):** RESOLVIDO e validado in-game em 2026-12-14. `src/wos3_fonte/` + `tools/build_fonte.py` acrescentam 26 glifos pt-BR; o dono viu á ã í ó õ ú ç é ê à ô na abertura. Falta conferir as maiúsculas acentuadas na tela.
-- **Próximos passos:** (1) decifrar instruções `0x33`/`0x53` dos `.sx` (32 scripts); (2) extratores das tabelas `.l` e de `InfoPlate`; (3) migrar o CSV (chave = texto) para IDs estáveis; (4) glossário/personagens/estilo (G3); (5) spike de ~100 linhas. Hash de `US.bra.original` conferido = original. `aplicar.py` não deve ser usado junto: sobrescreve a fonte.
+- **Tabelas traduzidas e instaladas (2026-12-14):** GameText.l (menus), `ItemName.l` (47 itens) e `Bladename.l` (277 nomes de armas) via `src/wos3_texto/tabelas.py`; rótulos do título em `GL.bra`. Teste in-game: menu principal, Opções, Status e Armas aparecem em pt-BR; maiúsculas acentuadas OK (`MÁX`).
+- **DESCOBERTA (corrige nota antiga):** `US\Transition\*.l` NÃO é só animação: contém as **falas de NPC** (ex.: `AsMunechika_*.l`, `AsPackFile.l` 10 MB) e `DefinitionToseiString.l` (textos de trabalhos). É a maior fonte de texto ainda em inglês. Formato ainda não decifrado.
+- **Ainda em inglês (visto in-game):** falas dos NPCs (Transition), mensagens de trabalhos, texturas da UI (Status/Weapons/Total Play Time/HP/Money/OK/Back), resolução/modo de tela (no `.exe`), "On/Off", "Select Controller/Remap Controls/Language".
+- **Próximos passos:** (1) decifrar o formato de `Transition\*.l` e extrair falas; (2) instruções `0x33`/`0x53` dos `.sx` (32 scripts); (3) texturas da UI (DXT5) e `.exe`; (4) `SkillName.l`, `NPCNameData.l`, `AccessroyText.l`; (5) migrar o CSV para IDs estáveis; (6) glossário/personagens/estilo (G3). Hash de `US.bra.original` conferido = original. `aplicar.py` não deve ser usado junto: sobrescreve a fonte.
 
 ## O que este projeto proíbe explicitamente
 

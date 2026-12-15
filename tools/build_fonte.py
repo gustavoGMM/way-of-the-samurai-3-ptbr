@@ -22,11 +22,14 @@ import wos3_bra as B  # noqa: E402
 import wos3_sx as S  # noqa: E402
 from wos3_fonte import fonte as F  # noqa: E402
 from wos3_texto import gametext as G  # noqa: E402
+from wos3_texto import tabelas as T  # noqa: E402
 
 ORIGINAL_SHA256 = '834dfccf819dbf5cba771987c391e80fdbb1cd4911f72531fcdca32163d5f300'
 NIF = 'US\\Font\\FontTexture.nif'
 DB = 'US\\Font\\FontDatabase.l'
 GT = 'US\\GameText\\GameText.l'
+ITENS = 'US\\Item\\ItemName.l'
+ARMAS = 'US\\Weapon\\Bladename.l'
 TESTE = 'Não é você, João! Ação à luz. Ânimo, Épico, Íris, Órfão, Útil, Cão, Çà, ê ô ü Õ Ã'
 
 
@@ -85,6 +88,24 @@ def ler_tsv(caminho):
     return m
 
 
+def ler_itens(caminho):
+    """idx<TAB>nome<TAB>descrição<TAB>mensagem (campo vazio = mantém o original); '\\n' vira quebra de linha."""
+    m = {}
+    with open(caminho, encoding='utf-8') as f:
+        for n, linha in enumerate(f, 1):
+            linha = linha.rstrip('\n').rstrip('\r')
+            if not linha.strip() or linha.startswith('#'):
+                continue
+            p = linha.split('\t')
+            p += [''] * (4 - len(p))  # campos finais vazios podem ter perdido o TAB
+            if len(p) != 4 or not p[0].isdigit():
+                sys.exit('%s:%d linha inválida (esperado 4 campos)' % (caminho, n))
+            if int(p[0]) in m:
+                sys.exit('%s:%d item %s repetido' % (caminho, n, p[0]))
+            m[int(p[0])] = tuple(c.replace('\\n', '\n') if c != '' else None for c in p[1:])
+    return m
+
+
 def write_png(path, rows, scale=4):
     h, w = len(rows), len(rows[0])
     raw = b''.join(b'\0' + bytes(v for v in r for _ in range(scale)) for r in rows for _ in range(scale))
@@ -102,6 +123,8 @@ def main():
     ap.add_argument('--saida', required=True)
     ap.add_argument('--csv', help='opcional: aplica também estas falas (teste in-game)')
     ap.add_argument('--gametext', help='opcional: TSV id<TAB>texto com a tradução do GameText.l')
+    ap.add_argument('--itens', help='opcional: TSV idx<TAB>nome<TAB>descrição<TAB>mensagem (ItemName.l)')
+    ap.add_argument('--armas', help='opcional: TSV idx<TAB>nome (Bladename.l)')
     ap.add_argument('--aceitar-hash-desconhecido', action='store_true')
     a = ap.parse_args()
     src = a.us_bra
@@ -131,6 +154,19 @@ def main():
         extra[GT] = gt1
         rep['gametext_traduzidos'] = len(trad)
         rep['gametext_avisos'] = avisos
+    if a.itens or a.armas:
+        charset = {r[0] for r in F.FontDb(db1).recs}
+        with open(src, 'rb') as f:
+            _h, _e, ents4 = B.read_toc(f, os.path.getsize(src))
+            by4 = {e.name: e for e in ents4}
+            if a.itens:
+                trad = ler_itens(a.itens)
+                extra[ITENS] = T.apply_itens(B.read_file(f, by4[ITENS]), trad, charset)
+                rep['itens_traduzidos'] = len(trad)
+            if a.armas:
+                trad = ler_tsv(a.armas)
+                extra[ARMAS] = T.apply_armas(B.read_file(f, by4[ARMAS]), trad, charset)
+                rep['armas_traduzidas'] = len(trad)
     dst = os.path.join(a.saida, 'US.bra')
     trocas = {NIF: nif1, DB: db1, **extra}
     B.pack(src, trocas, dst)
