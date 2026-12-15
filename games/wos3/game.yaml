@@ -17,3 +17,10 @@ blockers:
   - fonte sem á ã í ó õ ú (FontDatabase.l + FontTexture.nif)
   - 32 scripts .sx com instruções 0x33/0x53
 notes: Conteúdo do jogo e backups NUNCA entram no git (ver .gitignore).
+
+# Teste in-game da fonte (2026-12-14): US.bra instalado = fonte pt-BR + 3 falas de teste (abertura)
+instalado:
+  us_bra_sha256: 646f5ab63351e526101c107ee71267ef72884f390e79fbfc7ee4f86eb14a718c
+  backup: US.bra.original (sha256 834dfccf819dbf5cba771987c391e80fdbb1cd4911f72531fcdca32163d5f300, conferido)
+  gerado_por: tools/build_fonte.py --csv traducao_falas.csv
+  atencao: "aplicar.py parte de US.bra.original e SOBRESCREVE a fonte pt-BR; nao usar junto"

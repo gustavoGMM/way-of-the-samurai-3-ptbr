@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Gera um US.bra com a fonte pt-BR, SEM tocar no original (lê o US.bra, escreve em --saida).
+
+Uso:  python -I tools/build_fonte.py --us-bra CAMINHO/US.bra --saida games/wos3/build
+Escreve: US.bra (novo), manifesto.json (SHA-256 do original e do novo), conferencia.png.
+Recusa entrada cujo SHA-256 não seja o do US.bra original conhecido (game.yaml), a menos
+que se passe --aceitar-hash-desconhecido.
+"""
+import argparse
+import csv
+import hashlib
+import json
+import os
+import struct
+import sys
+import zlib
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+sys.path.insert(0, os.path.join(ROOT, 'src'))
+sys.path.insert(0, os.path.join(ROOT, 'src', 'wos3_adotado'))
+import wos3_bra as B  # noqa: E402
+import wos3_sx as S  # noqa: E402
+from wos3_fonte import fonte as F  # noqa: E402
+
+ORIGINAL_SHA256 = '834dfccf819dbf5cba771987c391e80fdbb1cd4911f72531fcdca32163d5f300'
+NIF = 'US\\Font\\FontTexture.nif'
+DB = 'US\\Font\\FontDatabase.l'
+TESTE = 'Não é você, João! Ação à luz. Ânimo, Épico, Íris, Órfão, Útil, Cão, Çà, ê ô ü Õ Ã'
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for c in iter(lambda: f.read(1 << 20), b''):
+            h.update(c)
+    return h.hexdigest()
+
+
+def ler_csv(caminho):
+    """Mesmo formato do traducao_falas.csv (colunas original,traducao). Só para o teste in-game."""
+    m = {}
+    with open(caminho, newline='', encoding='utf-8-sig') as g:
+        for r in csv.DictReader(g):
+            t = (r.get('traducao') or '').replace('\r\n', '~n').replace('\n', '~n').strip('\r')
+            if t.strip():
+                m[r['original']] = t
+    return m
+
+
+def trocas_de_script(f, ents, trad):
+    repl, usadas = {}, set()
+    for e in ents:
+        if not e.name.lower().endswith('.sx'):
+            continue
+        b = B.read_file(f, e)
+        try:
+            toks = S.parse(b)
+        except ValueError:  # opcodes 0x33/0x53 ainda não decifrados: o script fica intacto
+            continue
+        cn = S.call_names(toks)
+        subs = {i: trad[t.text] for i, t in enumerate(toks)
+                if t.op == 0x22 and cn.get(i) in S.FUNCOES_TEXTO and t.text in trad}
+        if subs:
+            usadas |= {toks[i].text for i in subs}
+            repl[e.name] = S.build(b, toks, S.make_new_tokens(toks, subs))
+    return repl, [k for k in trad if k not in usadas]
+
+
+def write_png(path, rows, scale=4):
+    h, w = len(rows), len(rows[0])
+    raw = b''.join(b'\0' + bytes(v for v in r for _ in range(scale)) for r in rows for _ in range(scale))
+    def chunk(t, d):
+        c = struct.pack('>I', len(d)) + t + d
+        return c + struct.pack('>I', zlib.crc32(t + d))
+    with open(path, 'wb') as f:
+        f.write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w * scale, h * scale, 8, 0, 0, 0, 0)) +
+                chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b''))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--us-bra', required=True)
+    ap.add_argument('--saida', required=True)
+    ap.add_argument('--csv', help='opcional: aplica também estas falas (teste in-game)')
+    ap.add_argument('--aceitar-hash-desconhecido', action='store_true')
+    a = ap.parse_args()
+    src = a.us_bra
+    h0 = sha(src)
+    if h0 != ORIGINAL_SHA256 and not a.aceitar_hash_desconhecido:
+        sys.exit('SHA-256 do US.bra (%s) não é o do original conhecido; não vou gerar.' % h0)
+    os.makedirs(a.saida, exist_ok=True)
+    with open(src, 'rb') as f:
+        _h, _e, ents = B.read_toc(f, os.path.getsize(src))
+        by = {e.name: e for e in ents}
+        nif0, db0 = B.read_file(f, by[NIF]), B.read_file(f, by[DB])
+    nif1, db1, rep = F.apply(nif0, db0)
+    extra = {}
+    if a.csv:
+        with open(src, 'rb') as f:
+            _h, _e, ents2 = B.read_toc(f, os.path.getsize(src))
+            extra, nao = trocas_de_script(f, ents2, ler_csv(a.csv))
+        rep['scripts_alterados'] = len(extra)
+        rep['falas_nao_encontradas'] = len(nao)
+    dst = os.path.join(a.saida, 'US.bra')
+    trocas = {NIF: nif1, DB: db1, **extra}
+    B.pack(src, trocas, dst)
+    n = B.verify(dst, trocas)
+    # conferência: os demais arquivos têm de continuar idênticos
+    with open(src, 'rb') as f, open(dst, 'rb') as g:
+        _h, _e, e0 = B.read_toc(f, os.path.getsize(src))
+        _h, _e, e1 = B.read_toc(g, os.path.getsize(dst))
+        assert [e.name for e in e0] == [e.name for e in e1]
+        d1 = {e.name: e for e in e1}
+        for e in e0:
+            if e.name in trocas:
+                continue
+            assert B.read_file(f, e) == B.read_file(g, d1[e.name]), e.name
+    rows = F.render_text(nif1, db1, TESTE)
+    write_png(os.path.join(a.saida, 'conferencia.png'), rows)
+    man = {'original_sha256': h0, 'novo_sha256': sha(dst), 'arquivos_no_bra': n,
+           'trocados': sorted(trocas), 'relatorio': rep, 'tamanho_novo': os.path.getsize(dst)}
+    with open(os.path.join(a.saida, 'manifesto.json'), 'w') as f:
+        json.dump(man, f, indent=2)
+    print(json.dumps(man, indent=2))
+
+
+if __name__ == '__main__':
+    main()
